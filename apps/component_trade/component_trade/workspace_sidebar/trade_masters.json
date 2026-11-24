@@ -1,0 +1,105 @@
+{
+ "doctype": "Workspace Sidebar",
+ "name": "Trade Masters",
+ "title": "Trade Masters",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "standard": 1,
+ "header_icon": "database",
+ "items": [
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Masters",
+   "label": "基础资料",
+   "icon": "database"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Component Trade",
+   "label": "贸易首页",
+   "icon": "home"
+  },
+  {
+   "type": "Section Break",
+   "label": "物料与品牌",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "物料档案",
+   "link_type": "DocType",
+   "link_to": "Item",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "元器件物料清单",
+   "link_type": "Report",
+   "link_to": "Component Item Register",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "品牌",
+   "link_type": "DocType",
+   "link_to": "Brand",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "原厂",
+   "link_type": "DocType",
+   "link_to": "Manufacturer",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "物料分组",
+   "link_type": "DocType",
+   "link_to": "Item Group",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "客户价格表",
+   "link_type": "DocType",
+   "link_to": "Price List",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "往来与仓库",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "客户",
+   "link_type": "DocType",
+   "link_to": "Customer",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "供应商",
+   "link_type": "DocType",
+   "link_to": "Supplier",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "仓库",
+   "link_type": "DocType",
+   "link_to": "Warehouse",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "计量单位",
+   "link_type": "DocType",
+   "link_to": "UOM",
+   "child": 1
+  }
+ ]
+}

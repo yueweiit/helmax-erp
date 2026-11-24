@@ -1,0 +1,117 @@
+{
+ "doctype": "DocType",
+ "name": "Component Audit Event",
+ "module": "Component Trade",
+ "title_field": "action",
+ "search_fields": "reference_name,actor,action",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "allow_rename": 0,
+ "fields": [
+  {
+   "fieldname": "action",
+   "label": "操作",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_type",
+   "label": "来源类型",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "label": "来源单号",
+   "fieldtype": "Dynamic Link",
+   "options": "reference_type",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "actor",
+   "label": "操作人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "occurred_at",
+   "label": "操作时间",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount_before",
+   "label": "变更前金额",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_after",
+   "label": "变更后金额",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "币种",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason",
+   "label": "原因或审批意见",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "changes",
+   "label": "变更明细",
+   "fieldtype": "Code",
+   "read_only": 1,
+   "options": "JSON"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件管理员",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件财务",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "action",
+  "reference_type",
+  "reference_name",
+  "actor",
+  "occurred_at",
+  "amount_before",
+  "amount_after",
+  "currency",
+  "reason",
+  "changes"
+ ]
+}

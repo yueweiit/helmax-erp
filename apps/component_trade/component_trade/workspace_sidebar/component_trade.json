@@ -1,0 +1,73 @@
+{
+ "doctype": "Workspace Sidebar",
+ "name": "Component Trade",
+ "title": "Component Trade",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "standard": 1,
+ "header_icon": "boxes",
+ "items": [
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Component Trade",
+   "label": "贸易首页",
+   "icon": "home"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Purchasing",
+   "label": "采购",
+   "icon": "shopping-cart"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Stock",
+   "label": "库存",
+   "icon": "warehouse"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Sales",
+   "label": "销售",
+   "icon": "shopping-bag"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Finance",
+   "label": "财务结算",
+   "icon": "wallet"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Masters",
+   "label": "基础资料",
+   "icon": "database"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Service",
+   "label": "售后与报关",
+   "icon": "package-check"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Management",
+   "label": "报表与权限",
+   "icon": "chart-column"
+  },
+  {
+   "type": "Link",
+   "label": "待办事项",
+   "link_type": "DocType",
+   "link_to": "ToDo"
+  }
+ ]
+}

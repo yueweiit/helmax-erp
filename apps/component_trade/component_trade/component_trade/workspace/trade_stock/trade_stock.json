@@ -1,0 +1,45 @@
+{
+ "doctype": "Workspace",
+ "name": "Trade Stock",
+ "title": "Trade Stock",
+ "label": "Trade Stock",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "type": "Workspace",
+ "public": 1,
+ "hide_custom": 1,
+ "icon": "warehouse",
+ "sequence_id": 25,
+ "roles": [
+  {
+   "role": "元器件仓管员"
+  },
+  {
+   "role": "元器件采购员"
+  },
+  {
+   "role": "元器件销售员"
+  },
+  {
+   "role": "元器件销售经理"
+  },
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "parent_page": "Component Trade",
+ "custom_blocks": [
+  {
+   "custom_block_name": "贸易业务导航",
+   "label": "贸易业务导航"
+  }
+ ],
+ "links": [],
+ "content": "[{\"id\": \"ct-custom_block-0\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"贸易业务导航\", \"col\": 12}}]"
+}

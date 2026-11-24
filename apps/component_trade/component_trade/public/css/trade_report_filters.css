@@ -1,0 +1,34 @@
+/* HyperList's spacer tracks the filtered rows. Let it size the viewport so the
+   browser reserves the actual horizontal scrollbar height, including on resize. */
+body[data-route^="query-report/Component "] .dt-scrollable:has(> tr) {
+	height: auto !important;
+	max-height: calc(100vh - 240px);
+	overflow-y: auto !important;
+}
+
+body[data-route^="query-report/Component "] .dt-scrollable > tr {
+	display: block;
+	position: relative !important;
+}
+
+body[data-route^="query-report/Component "] .dt-scrollable > .dt-row {
+	height: auto;
+}
+
+@media (max-width: 767.98px) {
+	body[data-route^="query-report/Component "] .dt-scrollable:has(> tr) {
+		max-height: calc(100vh - 260px);
+	}
+}
+
+@media (max-width: 1280px) {
+	body[data-route^="query-report/Component "] #page-query-report .page-form {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+	}
+
+	body[data-route^="query-report/Component "] #page-query-report .page-form > .frappe-control {
+		min-width: 0;
+		max-width: none;
+	}
+}

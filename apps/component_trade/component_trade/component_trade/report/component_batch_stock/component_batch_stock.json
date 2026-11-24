@@ -1,0 +1,60 @@
+{
+ "doctype": "Report",
+ "name": "Component Batch Stock",
+ "report_name": "Component Batch Stock",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "module": "Component Trade",
+ "ref_doctype": "Warehouse",
+ "apply_user_permissions": 1,
+ "roles": [
+  {
+   "role": "元器件仓管员"
+  },
+  {
+   "role": "元器件采购员"
+  },
+  {
+   "role": "元器件销售员"
+  },
+  {
+   "role": "元器件销售经理"
+  },
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "filters": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "label": "仓库或库位",
+   "fieldtype": "Link",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "item_code",
+   "label": "物料",
+   "fieldtype": "Link",
+   "options": "Item"
+  },
+  {
+   "fieldname": "batch",
+   "label": "批次",
+   "fieldtype": "Link",
+   "options": "Batch"
+  }
+ ]
+}

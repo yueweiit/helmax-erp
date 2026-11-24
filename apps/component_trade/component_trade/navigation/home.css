@@ -1,0 +1,58 @@
+section {
+  color: var(--text-color);
+  font-family: var(--font-stack, inherit);
+}
+header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap; margin-bottom: 16px;
+}
+h2 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.03em; }
+#account { color: var(--text-muted); font-size: 13px; }
+nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 216px), 1fr)); gap: 12px; }
+article {
+  padding: 15px 16px; border: 1px solid var(--border-color); border-radius: 10px;
+  background: var(--card-bg); min-width: 0;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--primary); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.area-title { display: flex; align-items: center; gap: 10px; width: fit-content; font-size: 16px; }
+.area-title svg {
+  box-sizing: content-box; width: 19px; height: 19px; padding: 8px;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round;
+  stroke-linejoin: round; color: var(--text-color); background: var(--subtle-fg); border-radius: 8px;
+}
+.actions { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 4px; margin-top: 12px; }
+.actions a { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+.actions a:hover { color: var(--text-color); }
+#queues { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+#queues:empty { display: none; }
+.queue {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 6px; background: var(--subtle-fg);
+  color: var(--text-color); font-size: 13px; font-weight: 550;
+}
+.queue span:not(:empty) { color: var(--text-muted); font-variant-numeric: tabular-nums; font-weight: 450; }
+
+button.queue { border: 0; cursor: pointer; }
+button.queue:hover { text-decoration: underline; }
+button.queue:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.module-queues header, .module-queues nav { display: none; }
+.module-queues #queues { margin: 0; }
+
+.unified-area nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
+.unified-area #queues:not(:empty) { margin-bottom: 14px; }
+.unified-area article a { display: block; padding: 4px 0; font-size: 14px; }
+h3 { font-size: 14px; font-weight: 650; margin: 0 0 8px; }
+#summary { border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.summary-heading { display: flex; justify-content: space-between; align-items: baseline; }
+.summary-heading a { color: var(--text-muted); font-size: 12px; }
+#summary p { color: var(--text-muted); margin: 4px 0 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td { padding: 5px 8px 5px 0; }
+th { text-align: left; padding: 5px 8px 5px 0; font-weight: 500; color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
+.bars td:first-child { width: 22%; }
+.bars td:last-child { width: 20%; text-align: right; font-variant-numeric: tabular-nums; }
+.bar-track, .bar { display: block; height: 8px; border-radius: 3px; }
+.bar-track { background: var(--subtle-fg); }
+.bar { background: var(--blue-500, #3989de); }

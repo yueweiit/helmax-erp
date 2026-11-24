@@ -1,0 +1,11 @@
+[
+  {"area":"Trade Sales","label":"待跟进报价","target":"Quotation","roles":["元器件销售员","元器件销售经理"],"filters":{"company":"$company","status":"Open"}},
+  {"area":"Trade Sales","label":"待发销售订单","target":"Sales Order","roles":["元器件销售员","元器件销售经理"],"filters":{"company":"$company","status":["in",["To Deliver and Bill","To Deliver"]]}},
+  {"area":"Trade Management","label":"待我审批","target":"ToDo","roles":["元器件销售经理","元器件财务","元器件管理员"],"filters":{"status":"Open","allocated_to":"$user","reference_type":"Component Approval Request"}},
+  {"area":"Trade Purchasing","label":"待收采购订单","target":"Purchase Order","roles":["元器件采购员"],"filters":{"company":"$company","status":["in",["To Receive and Bill","To Receive"]]}},
+  {"area":"Trade Stock","label":"待检到货","target":"Component Goods Arrival","roles":["元器件仓管员","元器件采购员"],"filters":{"company":"$company","status":["in",["已通知","待检验"]]}},
+  {"area":"Trade Stock","label":"待拣货","target":"Pick List","roles":["元器件仓管员"],"filters":{"company":"$company","purpose":"Delivery","docstatus":0}},
+  {"area":"Trade Stock","label":"库存预警","report":"Component Stock Alerts","roles":["元器件仓管员"]},
+  {"area":"Trade Finance","label":"待我复核的凭证","requires_review":true,"target":"China Accounting Voucher","roles":["元器件财务","China Finance Auditor"],"filters":{"company":"$company","custom_component_review_state":"待复核","prepared_by":["!=","$user"]}},
+  {"area":"Trade Finance","label":"待我记账的凭证","target":"China Accounting Voucher","roles":["China Finance Manager"],"filters":{"company":"$company","custom_component_review_state":"已复核","reviewed_by":["!=","$user"],"prepared_by":["!=","$user"]}}
+]

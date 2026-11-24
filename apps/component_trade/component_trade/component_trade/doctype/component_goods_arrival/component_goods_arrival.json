@@ -1,0 +1,152 @@
+{
+ "doctype": "DocType",
+ "name": "Component Goods Arrival",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "purchase_order",
+   "label": "采购订单",
+   "fieldtype": "Link",
+   "options": "Purchase Order",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supplier",
+   "label": "供应商",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "收货状态",
+   "fieldtype": "Select",
+   "options": "已通知\n待检验\n已验收\n已取消",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "arrival_on",
+   "label": "实到日期",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "receipt",
+   "label": "合格入库单",
+   "fieldtype": "Link",
+   "options": "Purchase Receipt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "detail",
+   "label": "到货、验收与处置",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lines",
+   "label": "到货明细",
+   "fieldtype": "Table",
+   "options": "Component Arrival Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "remarks",
+   "label": "验收说明",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "修订来源",
+   "fieldtype": "Link",
+   "options": "Component Goods Arrival",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "purchase_order",
+  "supplier",
+  "company",
+  "col",
+  "status",
+  "arrival_on",
+  "receipt",
+  "detail",
+  "lines",
+  "remarks",
+  "amended_from"
+ ],
+ "permissions": [
+  {
+   "role": "元器件采购员",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "元器件仓管员",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "元器件财务",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "元器件管理员",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "autoname": "format:ARR-{YYYY}-{#####}",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "title_field": "purchase_order"
+}

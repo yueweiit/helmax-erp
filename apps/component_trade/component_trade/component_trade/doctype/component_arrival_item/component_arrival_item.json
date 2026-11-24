@@ -1,0 +1,126 @@
+{
+ "doctype": "DocType",
+ "name": "Component Arrival Item",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "order_line",
+   "label": "采购行标识",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_code",
+   "label": "物料",
+   "fieldtype": "Link",
+   "options": "Item",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "uom",
+   "label": "采购单位",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_uom",
+   "label": "库存单位",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "conversion_factor",
+   "label": "库存换算系数",
+   "fieldtype": "Float",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notified",
+   "label": "通知数量",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "arrived",
+   "label": "实到",
+   "fieldtype": "Float",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qualified",
+   "label": "合格",
+   "fieldtype": "Float",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rejected",
+   "label": "不合格",
+   "fieldtype": "Float",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "label": "合格入库仓",
+   "fieldtype": "Link",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "original_lot",
+   "label": "原厂批号",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "date_code",
+   "label": "日期码",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "manufactured_on",
+   "label": "生产日期",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "quality_inspection",
+   "label": "质检单",
+   "fieldtype": "Link",
+   "options": "Quality Inspection"
+  },
+  {
+   "fieldname": "disposition",
+   "label": "不合格品处置",
+   "fieldtype": "Select",
+   "options": "\n隔离待退\n已退供应商"
+  },
+  {
+   "fieldname": "reason",
+   "label": "不合格或退货原因",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "field_order": [
+  "order_line",
+  "item_code",
+  "uom",
+  "stock_uom",
+  "conversion_factor",
+  "notified",
+  "arrived",
+  "qualified",
+  "rejected",
+  "warehouse",
+  "original_lot",
+  "date_code",
+  "manufactured_on",
+  "quality_inspection",
+  "disposition",
+  "reason"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

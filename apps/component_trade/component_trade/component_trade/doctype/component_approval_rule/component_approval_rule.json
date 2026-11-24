@@ -1,0 +1,136 @@
+{
+ "doctype": "DocType",
+ "name": "Component Approval Rule",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "title",
+   "label": "规则名称",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_type",
+   "label": "业务单据类型",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "department",
+   "label": "发起部门",
+   "fieldtype": "Link",
+   "options": "Department"
+  },
+  {
+   "fieldname": "col",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "启用",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "priority",
+   "label": "优先级",
+   "fieldtype": "Int",
+   "default": "10",
+   "description": "数值较小的规则优先"
+  },
+  {
+   "fieldname": "min_amount",
+   "label": "起始金额（含）",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "default": "0"
+  },
+  {
+   "fieldname": "max_amount",
+   "label": "截止金额（不含）",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "description": "0 表示无上限"
+  },
+  {
+   "fieldname": "currency",
+   "label": "本位币",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1,
+   "fetch_from": "company.default_currency"
+  },
+  {
+   "fieldname": "approval",
+   "label": "审批设置",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "workflow",
+   "label": "审批流程模板",
+   "fieldtype": "Link",
+   "options": "Workflow",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notify_email",
+   "label": "发送邮件提醒",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "description",
+   "label": "规则说明",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "field_order": [
+  "title",
+  "company",
+  "source_type",
+  "department",
+  "col",
+  "active",
+  "priority",
+  "min_amount",
+  "max_amount",
+  "currency",
+  "approval",
+  "workflow",
+  "notify_email",
+  "description"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "元器件管理员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "autoname": "field:title",
+ "title_field": "title",
+ "track_changes": 1
+}

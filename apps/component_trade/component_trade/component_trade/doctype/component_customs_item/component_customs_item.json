@@ -1,0 +1,116 @@
+{
+ "doctype": "DocType",
+ "name": "Component Customs Item",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "receipt",
+   "label": "合格入库单",
+   "fieldtype": "Link",
+   "options": "Purchase Receipt",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "receipt_row",
+   "label": "入库明细编号",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item_code",
+   "label": "物料",
+   "fieldtype": "Link",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "origin",
+   "label": "原产国",
+   "fieldtype": "Link",
+   "options": "Country",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hs_code",
+   "label": "HS 编码",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qty",
+   "label": "申报数量（库存单位）",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cif",
+   "label": "CIF 原币金额",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "duty_rate",
+   "label": "关税率（%）",
+   "fieldtype": "Percent"
+  },
+  {
+   "fieldname": "vat_rate",
+   "label": "进口增值税率（%）",
+   "fieldtype": "Percent"
+  },
+  {
+   "fieldname": "base_cif",
+   "label": "CIF 本位币",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duty",
+   "label": "分摊关税",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat",
+   "label": "可抵扣进口税额",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duty_delta",
+   "label": "关税本次调整",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_delta",
+   "label": "进项本次调整",
+   "fieldtype": "Currency",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "receipt",
+  "receipt_row",
+  "item_code",
+  "origin",
+  "hs_code",
+  "qty",
+  "cif",
+  "duty_rate",
+  "vat_rate",
+  "base_cif",
+  "duty",
+  "vat",
+  "duty_delta",
+  "vat_delta"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

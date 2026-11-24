@@ -1,0 +1,42 @@
+{
+ "doctype": "Report",
+ "name": "Component Tax Allocation",
+ "report_name": "Component Tax Allocation",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "module": "Component Trade",
+ "ref_doctype": "China Tax Invoice",
+ "apply_user_permissions": 1,
+ "roles": [
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "China Tax User"
+  },
+  {
+   "role": "China Finance Manager"
+  }
+ ],
+ "filters": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "direction",
+   "label": "票据方向",
+   "fieldtype": "Select",
+   "options": "\n销项\n进项"
+  }
+ ]
+}

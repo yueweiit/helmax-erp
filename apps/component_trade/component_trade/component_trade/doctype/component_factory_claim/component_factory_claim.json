@@ -1,0 +1,193 @@
+{
+ "doctype": "DocType",
+ "name": "Component Factory Claim",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issue",
+   "label": "客诉单",
+   "fieldtype": "Link",
+   "options": "Issue",
+   "reqd": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "supplier",
+   "label": "责任供应商",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "manufacturer",
+   "label": "原厂",
+   "fieldtype": "Link",
+   "options": "Manufacturer"
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "确认日期",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "qty",
+   "label": "索赔数量",
+   "fieldtype": "Float",
+   "reqd": 1
+  },
+  {
+   "fieldname": "loss",
+   "label": "实际质量损失",
+   "fieldtype": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "requested",
+   "label": "申索金额",
+   "fieldtype": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "confirmed",
+   "label": "原厂确认金额",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "basis",
+   "label": "原厂答复／结案依据",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "asset_account",
+   "label": "赔款应收科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "loss_account",
+   "label": "质量损失科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "label": "成本中心",
+   "fieldtype": "Link",
+   "options": "Cost Center",
+   "reqd": 1
+  },
+  {
+   "fieldname": "journal",
+   "label": "确认赔款分录",
+   "fieldtype": "Link",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "settled",
+   "label": "已结算",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_amount",
+   "label": "待赔余额",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uncovered",
+   "label": "未弥补损失",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "state",
+   "label": "索赔状态",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "company",
+  "issue",
+  "supplier",
+  "manufacturer",
+  "posting_date",
+  "qty",
+  "loss",
+  "requested",
+  "confirmed",
+  "basis",
+  "asset_account",
+  "loss_account",
+  "cost_center",
+  "journal",
+  "settled",
+  "open_amount",
+  "uncovered",
+  "state"
+ ],
+ "permissions": [
+  {
+   "role": "元器件采购员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件财务",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "China Finance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "format:CLM-{YYYY}-{#####}",
+ "is_submittable": 1,
+ "track_changes": 1
+}

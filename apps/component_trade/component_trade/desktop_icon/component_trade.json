@@ -1,0 +1,37 @@
+{
+ "name": "Component Trade",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "doctype": "Desktop Icon",
+ "label": "Component Trade",
+ "icon_type": "Link",
+ "icon": "boxes",
+ "bg_color": "blue",
+ "link_type": "Workspace Sidebar",
+ "link_to": "Component Trade",
+ "sidebar": "Component Trade",
+ "standard": 1,
+ "roles": [
+  {
+   "role": "元器件销售员"
+  },
+  {
+   "role": "元器件销售经理"
+  },
+  {
+   "role": "元器件采购员"
+  },
+  {
+   "role": "元器件仓管员"
+  },
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}

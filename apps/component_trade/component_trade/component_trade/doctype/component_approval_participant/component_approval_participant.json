@@ -1,0 +1,99 @@
+{
+ "doctype": "DocType",
+ "name": "Component Approval Participant",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "step",
+   "label": "顺序",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stage",
+   "label": "审批节点",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "role",
+   "label": "审批岗位",
+   "fieldtype": "Link",
+   "options": "Role",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mode",
+   "label": "签核方式",
+   "fieldtype": "Select",
+   "options": "或签\n会签",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "principal",
+   "label": "应处理人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_hours",
+   "label": "限时（小时）",
+   "fieldtype": "Float",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision",
+   "label": "处理结果",
+   "fieldtype": "Select",
+   "options": "\n同意\n驳回\n已由同组处理",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "actor",
+   "label": "实际处理人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acted_at",
+   "label": "处理时间",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "comment",
+   "label": "审批意见",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allow_self",
+   "label": "允许自审",
+   "fieldtype": "Check",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "step",
+  "stage",
+  "role",
+  "mode",
+  "principal",
+  "due_hours",
+  "decision",
+  "actor",
+  "acted_at",
+  "comment",
+  "allow_self"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

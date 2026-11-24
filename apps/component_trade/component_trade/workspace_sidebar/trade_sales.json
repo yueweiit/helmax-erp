@@ -1,0 +1,129 @@
+{
+ "doctype": "Workspace Sidebar",
+ "name": "Trade Sales",
+ "title": "Trade Sales",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "standard": 1,
+ "header_icon": "shopping-bag",
+ "items": [
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Sales",
+   "label": "销售",
+   "icon": "shopping-bag"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Component Trade",
+   "label": "贸易首页",
+   "icon": "home"
+  },
+  {
+   "type": "Section Break",
+   "label": "询价到订单",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "客户询价",
+   "link_type": "DocType",
+   "link_to": "Opportunity",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "销售报价",
+   "link_type": "DocType",
+   "link_to": "Quotation",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "销售订单",
+   "link_type": "DocType",
+   "link_to": "Sales Order",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "履约与补货",
+   "link_type": "Report",
+   "link_to": "Component Sales Fulfilment",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "发货与开票",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "发货申请与拣货",
+   "link_type": "DocType",
+   "link_to": "Pick List",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "销售出库与退货",
+   "link_type": "DocType",
+   "link_to": "Delivery Note",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "销售发票",
+   "link_type": "DocType",
+   "link_to": "Sales Invoice",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "销售报表",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "销售明细表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"销售明细表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "销售汇总表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"销售汇总表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "毛利分析表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"毛利分析表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "客户贡献度排行",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"客户贡献度排行\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "业务员业绩表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"业务员业绩表\"}",
+   "child": 1
+  }
+ ]
+}

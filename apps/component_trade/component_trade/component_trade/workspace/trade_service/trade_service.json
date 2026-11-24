@@ -1,0 +1,83 @@
+{
+ "doctype": "Workspace",
+ "name": "Trade Service",
+ "title": "Trade Service",
+ "label": "Trade Service",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "type": "Workspace",
+ "public": 1,
+ "hide_custom": 1,
+ "icon": "package-check",
+ "sequence_id": 29,
+ "roles": [
+  {
+   "role": "元器件销售员"
+  },
+  {
+   "role": "元器件销售经理"
+  },
+  {
+   "role": "元器件采购员"
+  },
+  {
+   "role": "元器件仓管员"
+  },
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "Quality Manager"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "parent_page": "Component Trade",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "客诉与索赔",
+   "link_count": 3
+  },
+  {
+   "type": "Link",
+   "label": "客户质量问题",
+   "link_type": "DocType",
+   "link_to": "Issue"
+  },
+  {
+   "type": "Link",
+   "label": "原厂索赔单",
+   "link_type": "DocType",
+   "link_to": "Component Factory Claim"
+  },
+  {
+   "type": "Link",
+   "label": "原厂赔付结算",
+   "link_type": "DocType",
+   "link_to": "Component Claim Settlement"
+  },
+  {
+   "type": "Card Break",
+   "label": "进口与成本",
+   "link_count": 2
+  },
+  {
+   "type": "Link",
+   "label": "进口报关单",
+   "link_type": "DocType",
+   "link_to": "Component Customs Declaration"
+  },
+  {
+   "type": "Link",
+   "label": "到岸成本单",
+   "link_type": "DocType",
+   "link_to": "Landed Cost Voucher"
+  }
+ ],
+ "content": "[{\"id\": \"ct-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"客诉与索赔\", \"col\": 4}}, {\"id\": \"ct-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"进口与成本\", \"col\": 4}}]"
+}

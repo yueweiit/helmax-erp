@@ -1,0 +1,251 @@
+{
+ "doctype": "DocType",
+ "name": "Component Approval Request",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "source_type",
+   "label": "业务单据类型",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_name",
+   "label": "业务单号",
+   "fieldtype": "Dynamic Link",
+   "options": "source_type",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "department",
+   "label": "发起部门",
+   "fieldtype": "Link",
+   "options": "Department",
+   "read_only": 1
+  },
+  {
+   "fieldname": "initiator",
+   "label": "发起人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "审批状态",
+   "fieldtype": "Select",
+   "options": "待审\n已通过\n已驳回",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "current_node",
+   "label": "当前节点",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "label": "送审金额",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "本位币",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_at",
+   "label": "本节点截止时间",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "routing",
+   "label": "审批轨迹",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "participants",
+   "label": "审批人及处理记录",
+   "fieldtype": "Table",
+   "options": "Component Approval Participant",
+   "read_only": 1
+  },
+  {
+   "fieldname": "policy",
+   "label": "送审时采用的规则",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "rule",
+   "label": "审批规则",
+   "fieldtype": "Link",
+   "options": "Component Approval Rule",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workflow",
+   "label": "流程模板",
+   "fieldtype": "Link",
+   "options": "Workflow",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rule_version",
+   "label": "送审版本",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "min_amount",
+   "label": "起始金额（含）",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_amount",
+   "label": "截止金额（不含）",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "priority",
+   "label": "优先级",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_modified",
+   "label": "来源版本时间",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notify_email",
+   "label": "启用邮件",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "step",
+   "label": "当前节点序号",
+   "fieldtype": "Int",
+   "hidden": 1
+  },
+  {
+   "fieldname": "reminded_step",
+   "label": "已超时提醒节点",
+   "fieldtype": "Int",
+   "hidden": 1
+  },
+  {
+   "fieldname": "open_source",
+   "label": "在途来源",
+   "fieldtype": "Data",
+   "unique": 1,
+   "hidden": 1,
+   "no_copy": 1
+  }
+ ],
+ "field_order": [
+  "source_type",
+  "source_name",
+  "company",
+  "department",
+  "initiator",
+  "col",
+  "status",
+  "current_node",
+  "amount",
+  "currency",
+  "due_at",
+  "routing",
+  "participants",
+  "policy",
+  "rule",
+  "workflow",
+  "rule_version",
+  "min_amount",
+  "max_amount",
+  "priority",
+  "source_modified",
+  "notify_email",
+  "step",
+  "reminded_step",
+  "open_source"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件管理员",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件财务",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件采购员",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件销售员",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件销售经理",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "元器件仓管员",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "autoname": "format:AP-{YYYY}-{#####}",
+ "search_fields": "source_name,initiator,rule",
+ "title_field": "source_name",
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

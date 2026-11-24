@@ -1,0 +1,27 @@
+.body-sidebar .sidebar-header .drop-icon {
+	margin-left: 0;
+}
+
+.custom-filters-right-sidebar .custom-filters-right-sidebar-item[aria-current="page"] {
+	background-color: var(--blue-700);
+	color: var(--white);
+	box-shadow: none;
+}
+
+.custom-filters-right-sidebar-item[aria-current="page"] .custom-filters-right-sidebar-item-label {
+	color: inherit;
+}
+
+.custom-filters-right-sidebar-item[aria-current="page"] .custom-filters-right-sidebar-icon-img {
+	filter: brightness(0) invert(1);
+}
+
+.custom-filters-right-sidebar-item[aria-current="page"] .icon-container {
+	/* Desk sets the alphabet icon's tile color inline. */
+	background-color: transparent !important;
+}
+
+.custom-filters-right-sidebar .custom-filters-right-sidebar-item[aria-current="page"]:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -3px;
+}

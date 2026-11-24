@@ -1,0 +1,13 @@
+{
+ "doctype": "DocType",
+ "name": "Component Document Code",
+ "module": "Component Trade",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": ["document_type", "prefix"],
+ "fields": [
+  {"fieldname": "document_type", "fieldtype": "Link", "label": "单据类型", "options": "DocType", "reqd": 1, "in_list_view": 1, "columns": 6},
+  {"fieldname": "prefix", "fieldtype": "Data", "label": "两位前缀", "reqd": 1, "length": 2, "in_list_view": 1, "columns": 4}
+ ],
+ "permissions": []
+}

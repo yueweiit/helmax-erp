@@ -1,0 +1,38 @@
+Component Item Register,元器件物料档案
+Component Trade,Helmax
+Component Document Code,业务单据前缀
+Component Audit Event,业务审计记录
+Component Approval Delegation,限时审批委托
+Component Approval Rule,贸易审批规则
+Component Approval Request,贸易审批单
+Component Approval Participant,审批人及处理记录
+Component Goods Arrival,贸易到货验收单
+Component Arrival Item,到货明细
+Component Receiving Ledger,采购到货台账
+Component Purchase Comparison,供应商报价比较表
+Component Batch Stock,批次可用库存
+Component Stock Alerts,库存预警
+Component Inventory Valuation,库存成本台账
+Component Sales Fulfilment,销售履约与补货
+Component Expense Request,贸易费用报销单
+Component Party Ageing,往来账龄明细
+Component Settlement Ledger,往来逐笔核销台账
+Component Tax Allocation,税票分摊与红冲
+Component Voucher Reconciliation,业务凭证与总账核对
+Component Month Close,贸易七步月结
+Component Closing Accrual,月结计提明细
+Component Trade Reports,贸易报表中心
+Component Customs Declaration,进口报关单
+Component Customs Item,报关明细
+
+Component Factory Claim,原厂索赔单
+Component Claim Settlement,原厂赔付结算
+
+Trade Masters,基础资料
+Trade Purchasing,采购
+Trade Stock,库存
+Trade Sales,销售
+Trade Finance,财务结算
+Trade Service,售后与报关
+Trade Management,报表与权限
+Component Alternative Group,替代料组

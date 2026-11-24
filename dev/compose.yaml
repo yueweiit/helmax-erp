@@ -1,0 +1,76 @@
+name: helmax-trade-dev
+
+x-bench: &bench
+  image: frappe/bench:latest
+  working_dir: /workspace/development/frappe-bench
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_started
+  environment:
+    PYTHONPATH: /workspace/development/frappe-bench/apps/component_trade:/workspace/development/frappe-bench/apps/erpnext:/workspace/development/frappe-bench/apps/china_finance:/workspace/development/frappe-bench/apps/custom_filters:/workspace/development/frappe-bench/apps/deeplinkerp_branding:/workspace/development/frappe-bench/apps/draft_notifications
+    PYTHONDONTWRITEBYTECODE: "1"
+  volumes:
+    - ${SOURCE_BENCH:?Set the local Linux Bench path in dev/.env}/env:/workspace/development/frappe-bench/env:ro
+    - ${SOURCE_BENCH}/apps/frappe:/workspace/development/frappe-bench/apps/frappe:ro
+    - ./.state/upstream/erpnext:/workspace/development/frappe-bench/apps/erpnext:ro
+    - ./.state/upstream/china_finance:/workspace/development/frappe-bench/apps/china_finance:ro
+    - ./compat/sales_order.js:/workspace/development/frappe-bench/apps/china_finance/china_finance/public/js/sales_order_commission.js:ro
+    - ./compat/sales_order.js:/workspace/development/frappe-bench/apps/china_finance/china_finance/public/js/sales_order_finance_accounting.js:ro
+    - ./.state/upstream/custom_filters:/workspace/development/frappe-bench/apps/custom_filters:ro
+    - ./compat/item_list.js:/workspace/development/frappe-bench/apps/custom_filters/custom_filters/public/js/item_list.js:ro
+    - ./.state/upstream/deeplinkerp_branding:/workspace/development/frappe-bench/apps/deeplinkerp_branding:ro
+    - ./.state/upstream/draft_notifications:/workspace/development/frappe-bench/apps/draft_notifications:ro
+    - ../apps/component_trade:/workspace/development/frappe-bench/apps/component_trade:ro
+    - ./scenarios:/workspace/scenarios:ro
+    - ${COMPONENT_STATE_DIR:-./.state}/sites:/workspace/development/frappe-bench/sites
+    - ${SOURCE_BENCH}/sites/assets:/workspace/base-assets:ro
+    - ${SOURCE_BENCH}/apps/erpnext/erpnext/public/dist:/workspace/erpnext-dist:ro
+    - ${COMPONENT_STATE_DIR:-./.state}/logs:/workspace/development/frappe-bench/logs
+    - ${COMPONENT_STATE_DIR:-./.state}/config:/workspace/development/frappe-bench/config
+
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${COMPONENT_DB_PASSWORD:?Set the local database password in dev/.env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+
+  bench:
+    <<: *bench
+    command: ["bench", "--site", "component-trade.localhost", "serve", "--port", "${COMPONENT_HTTP_PORT:-18116}", "--noreload"]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "--header", "Host: component-trade.localhost", "http://127.0.0.1:${COMPONENT_HTTP_PORT:-18116}/login"]
+      interval: 20s
+      start_period: 30s
+      start_interval: 1s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "127.0.0.1:${COMPONENT_HTTP_PORT:-18116}:${COMPONENT_HTTP_PORT:-18116}"
+
+  worker:
+    <<: *bench
+    command: ["bench", "worker", "--queue", "short,default,long"]
+
+  scheduler:
+    <<: *bench
+    command: ["bench", "schedule"]
+
+  mail:
+    image: frappe/bench:latest
+    command: ["/usr/bin/python3", "-u", "-m", "smtpd", "-n", "-c", "DebuggingServer", "0.0.0.0:1025"]
+
+volumes:
+  database:

@@ -1,0 +1,12 @@
+{
+	"name": "Helmax 业务管理系统",
+	"short_name": "Helmax",
+	"start_url": "/login",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#ffffff",
+	"icons": [
+		{"src": "/assets/component_trade/images/helmax-mark.svg", "sizes": "any", "type": "image/svg+xml"}
+	]
+}

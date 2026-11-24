@@ -1,0 +1,212 @@
+{
+ "doctype": "Workspace Sidebar",
+ "name": "Trade Finance",
+ "title": "Trade Finance",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "standard": 1,
+ "header_icon": "wallet",
+ "items": [
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Finance",
+   "label": "财务结算",
+   "icon": "wallet"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Component Trade",
+   "label": "贸易首页",
+   "icon": "home"
+  },
+  {
+   "type": "Section Break",
+   "label": "应收应付与资金",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "销售应收单",
+   "link_type": "DocType",
+   "link_to": "Sales Invoice",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购应付单",
+   "link_type": "DocType",
+   "link_to": "Purchase Invoice",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "收付款",
+   "link_type": "DocType",
+   "link_to": "Payment Entry",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "往来核销",
+   "link_type": "Report",
+   "link_to": "Component Settlement Ledger",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "往来账龄",
+   "link_type": "Report",
+   "link_to": "Component Party Ageing",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "费用报销",
+   "link_type": "DocType",
+   "link_to": "Component Expense Request",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "资金账户",
+   "link_type": "DocType",
+   "link_to": "Bank Account",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "银行流水",
+   "link_type": "DocType",
+   "link_to": "Bank Transaction",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "银行对账",
+   "link_type": "DocType",
+   "link_to": "Bank Reconciliation Tool",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "税票与抵扣",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "开票申请",
+   "link_type": "DocType",
+   "link_to": "China Tax Invoice Request",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "税务发票",
+   "link_type": "DocType",
+   "link_to": "China Tax Invoice",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "税票分摊与红冲",
+   "link_type": "Report",
+   "link_to": "Component Tax Allocation",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "进项抵扣批次",
+   "link_type": "DocType",
+   "link_to": "China Input Tax Deduction Batch",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "凭证与月结",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "会计凭证",
+   "link_type": "DocType",
+   "link_to": "China Accounting Voucher",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "凭证与总账核对",
+   "link_type": "Report",
+   "link_to": "Component Voucher Reconciliation",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "七步月结",
+   "link_type": "DocType",
+   "link_to": "Component Month Close",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "正式报表版本",
+   "link_type": "DocType",
+   "link_to": "China Report Snapshot",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "财务报表",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "应收账龄表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"应收账龄表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "应付账龄表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"应付账龄表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "费用明细表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"费用明细表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "资产负债表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"资产负债表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "利润表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"利润表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "现金流量表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"现金流量表\"}",
+   "child": 1
+  }
+ ]
+}

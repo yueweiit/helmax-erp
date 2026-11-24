@@ -1,0 +1,8 @@
+{% extends "templates/base.html" %}
+{% block favicon %}
+<link rel="icon" type="image/svg+xml" href="{{ favicon | abs_url }}">
+<link rel="apple-touch-icon" href="{{ favicon | abs_url }}">
+<link rel="manifest" href="/assets/component_trade/helmax.webmanifest">
+<meta name="application-name" content="{{ app_name | e }}">
+<meta name="apple-mobile-web-app-title" content="Helmax">
+{% endblock %}

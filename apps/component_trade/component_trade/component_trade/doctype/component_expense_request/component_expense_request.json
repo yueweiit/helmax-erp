@@ -1,0 +1,210 @@
+{
+ "doctype": "DocType",
+ "name": "Component Expense Request",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "department",
+   "label": "部门",
+   "fieldtype": "Link",
+   "options": "Department",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expense_type",
+   "label": "费用类型",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "业务日期",
+   "fieldtype": "Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "split",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee",
+   "label": "报销员工",
+   "fieldtype": "Link",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "cost_center",
+   "label": "成本中心",
+   "fieldtype": "Link",
+   "options": "Cost Center",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bearer",
+   "label": "承担对象",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "label": "报销金额",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "accounts",
+   "label": "记账科目",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "expense_account",
+   "label": "费用科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payment_account",
+   "label": "资金或员工应付科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "label": "会计分录",
+   "fieldtype": "Link",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "remarks",
+   "label": "事由",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "修订自",
+   "fieldtype": "Link",
+   "options": "Component Expense Request",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "field_order": [
+  "company",
+  "department",
+  "expense_type",
+  "posting_date",
+  "split",
+  "employee",
+  "cost_center",
+  "bearer",
+  "amount",
+  "accounts",
+  "expense_account",
+  "payment_account",
+  "journal_entry",
+  "remarks",
+  "amended_from"
+ ],
+ "permissions": [
+  {
+   "role": "元器件销售员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1,
+   "if_owner": 1
+  },
+  {
+   "role": "元器件销售经理",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1,
+   "if_owner": 1
+  },
+  {
+   "role": "元器件采购员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1,
+   "if_owner": 1
+  },
+  {
+   "role": "元器件仓管员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1,
+   "if_owner": 1
+  },
+  {
+   "role": "元器件财务",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "元器件管理员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "autoname": "format:EXP-{YYYY}-{#####}",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "title_field": "expense_type"
+}

@@ -1,0 +1,103 @@
+{
+ "doctype": "Report",
+ "name": "Component Trade Reports",
+ "report_name": "Component Trade Reports",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "module": "Component Trade",
+ "ref_doctype": "Item",
+ "apply_user_permissions": 1,
+ "roles": [
+  {
+   "role": "元器件销售员"
+  },
+  {
+   "role": "元器件销售经理"
+  },
+  {
+   "role": "元器件采购员"
+  },
+  {
+   "role": "元器件仓管员"
+  },
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "filters": [
+  {
+   "fieldname": "view",
+   "label": "报表项目",
+   "fieldtype": "Select",
+   "options": "销售明细表\n销售汇总表\n毛利分析表\n客户贡献度排行\n业务员业绩表\n采购明细表\n到货及时率\n供应商比价表\n采购价格趋势\n库存台账\n收发存汇总表\n库存周转天数\n呆滞／超期库存表\n库龄分析表\n应收账龄表\n应付账龄表\n费用明细表\n资产负债表\n利润表\n现金流量表\n经营看板",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "from_date",
+   "label": "起始日",
+   "fieldtype": "Date",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "to_date",
+   "label": "截止日",
+   "fieldtype": "Date",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "客户",
+   "options": "Customer",
+   "fieldtype": "Link"
+  },
+  {
+   "fieldname": "supplier",
+   "label": "供应商",
+   "options": "Supplier",
+   "fieldtype": "Link"
+  },
+  {
+   "fieldname": "item_code",
+   "label": "物料",
+   "options": "Item",
+   "fieldtype": "Link"
+  },
+  {
+   "fieldname": "warehouse",
+   "label": "仓库",
+   "options": "Warehouse",
+   "fieldtype": "Link"
+  },
+  {
+   "fieldname": "brand",
+   "label": "品牌",
+   "options": "Brand",
+   "fieldtype": "Link"
+  },
+  {
+   "fieldname": "sales_person",
+   "label": "业务员",
+   "options": "Sales Person",
+   "fieldtype": "Link"
+  },
+  {
+   "fieldname": "ledger_page",
+   "label": "台账页码（每页 500 行）",
+   "fieldtype": "Int",
+   "default": "1"
+  }
+ ]
+}

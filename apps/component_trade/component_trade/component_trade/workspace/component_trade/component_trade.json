@@ -1,0 +1,53 @@
+{
+ "doctype": "Workspace",
+ "name": "Component Trade",
+ "title": "Component Trade",
+ "label": "Component Trade",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "type": "Workspace",
+ "public": 1,
+ "hide_custom": 1,
+ "icon": "boxes",
+ "sequence_id": 23,
+ "roles": [
+  {
+   "role": "元器件销售员"
+  },
+  {
+   "role": "元器件销售经理"
+  },
+  {
+   "role": "元器件采购员"
+  },
+  {
+   "role": "元器件仓管员"
+  },
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "Quality Manager"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "custom_blocks": [
+  {
+   "custom_block_name": "贸易业务导航",
+   "label": "贸易业务导航"
+  }
+ ],
+ "quick_lists": [
+  {
+   "label": "分配给我的待办",
+   "document_type": "ToDo",
+   "quick_list_filter": "[[\"ToDo\",\"allocated_to\",\"=\",frappe.session.user],[\"ToDo\",\"status\",\"=\",\"Open\"]]"
+  }
+ ],
+ "content": "[{\"id\": \"ct-custom_block-0\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"贸易业务导航\", \"col\": 12}}, {\"id\": \"ct-quick_list-0\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"分配给我的待办\", \"col\": 12}}]"
+}

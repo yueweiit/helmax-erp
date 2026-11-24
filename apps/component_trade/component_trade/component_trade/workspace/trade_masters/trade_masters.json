@@ -1,0 +1,111 @@
+{
+ "doctype": "Workspace",
+ "name": "Trade Masters",
+ "title": "Trade Masters",
+ "label": "Trade Masters",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "type": "Workspace",
+ "public": 1,
+ "hide_custom": 1,
+ "icon": "database",
+ "sequence_id": 28,
+ "roles": [
+  {
+   "role": "元器件销售员"
+  },
+  {
+   "role": "元器件销售经理"
+  },
+  {
+   "role": "元器件采购员"
+  },
+  {
+   "role": "元器件仓管员"
+  },
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "parent_page": "Component Trade",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "物料与品牌",
+   "link_count": 6
+  },
+  {
+   "type": "Link",
+   "label": "物料档案",
+   "link_type": "DocType",
+   "link_to": "Item"
+  },
+  {
+   "type": "Link",
+   "label": "元器件物料清单",
+   "link_type": "Report",
+   "link_to": "Component Item Register",
+   "is_query_report": 1
+  },
+  {
+   "type": "Link",
+   "label": "品牌",
+   "link_type": "DocType",
+   "link_to": "Brand"
+  },
+  {
+   "type": "Link",
+   "label": "原厂",
+   "link_type": "DocType",
+   "link_to": "Manufacturer"
+  },
+  {
+   "type": "Link",
+   "label": "物料分组",
+   "link_type": "DocType",
+   "link_to": "Item Group"
+  },
+  {
+   "type": "Link",
+   "label": "客户价格表",
+   "link_type": "DocType",
+   "link_to": "Price List"
+  },
+  {
+   "type": "Card Break",
+   "label": "往来与仓库",
+   "link_count": 4
+  },
+  {
+   "type": "Link",
+   "label": "客户",
+   "link_type": "DocType",
+   "link_to": "Customer"
+  },
+  {
+   "type": "Link",
+   "label": "供应商",
+   "link_type": "DocType",
+   "link_to": "Supplier"
+  },
+  {
+   "type": "Link",
+   "label": "仓库",
+   "link_type": "DocType",
+   "link_to": "Warehouse"
+  },
+  {
+   "type": "Link",
+   "label": "计量单位",
+   "link_type": "DocType",
+   "link_to": "UOM"
+  }
+ ],
+ "content": "[{\"id\": \"ct-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"物料与品牌\", \"col\": 4}}, {\"id\": \"ct-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"往来与仓库\", \"col\": 4}}]"
+}

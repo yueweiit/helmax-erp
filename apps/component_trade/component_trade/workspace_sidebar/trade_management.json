@@ -1,0 +1,105 @@
+{
+ "doctype": "Workspace Sidebar",
+ "name": "Trade Management",
+ "title": "Trade Management",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "standard": 1,
+ "header_icon": "chart-column",
+ "items": [
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Management",
+   "label": "报表与权限",
+   "icon": "chart-column"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Component Trade",
+   "label": "贸易首页",
+   "icon": "home"
+  },
+  {
+   "type": "Section Break",
+   "label": "经营与审批",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "贸易报表中心",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "待办事项",
+   "link_type": "DocType",
+   "link_to": "ToDo",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "审批单",
+   "link_type": "DocType",
+   "link_to": "Component Approval Request",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "限时委托",
+   "link_type": "DocType",
+   "link_to": "Component Approval Delegation",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "规则与授权",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "审批规则",
+   "link_type": "DocType",
+   "link_to": "Component Approval Rule",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "岗位配置",
+   "link_type": "DocType",
+   "link_to": "Role Profile",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "单据编码规则",
+   "link_type": "DocType",
+   "link_to": "Company",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "科目映射",
+   "link_type": "Page",
+   "link_to": "china-statement-mapping",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "仓库授权",
+   "link_type": "DocType",
+   "link_to": "User Permission",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "业务审计记录",
+   "link_type": "DocType",
+   "link_to": "Component Audit Event",
+   "child": 1
+  }
+ ]
+}

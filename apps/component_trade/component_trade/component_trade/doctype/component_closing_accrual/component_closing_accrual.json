@@ -1,0 +1,62 @@
+{
+ "doctype": "DocType",
+ "name": "Component Closing Accrual",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "description",
+   "label": "计提项目",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "expense_account",
+   "label": "费用／税金科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "liability_account",
+   "label": "应计负债科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "label": "本币金额",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "label": "成本中心",
+   "fieldtype": "Link",
+   "options": "Cost Center",
+   "reqd": 1
+  },
+  {
+   "fieldname": "journal",
+   "label": "计提分录",
+   "fieldtype": "Link",
+   "options": "Journal Entry",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "description",
+  "expense_account",
+  "liability_account",
+  "amount",
+  "cost_center",
+  "journal"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

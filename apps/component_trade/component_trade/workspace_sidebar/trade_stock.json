@@ -1,0 +1,150 @@
+{
+ "doctype": "Workspace Sidebar",
+ "name": "Trade Stock",
+ "title": "Trade Stock",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "standard": 1,
+ "header_icon": "warehouse",
+ "items": [
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Stock",
+   "label": "库存",
+   "icon": "warehouse"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Component Trade",
+   "label": "贸易首页",
+   "icon": "home"
+  },
+  {
+   "type": "Section Break",
+   "label": "收发与盘点",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "到货验收",
+   "link_type": "DocType",
+   "link_to": "Component Goods Arrival",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购入库",
+   "link_type": "DocType",
+   "link_to": "Purchase Receipt",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "拣货单",
+   "link_type": "DocType",
+   "link_to": "Pick List",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "销售出库",
+   "link_type": "DocType",
+   "link_to": "Delivery Note",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "调拨与领用",
+   "link_type": "DocType",
+   "link_to": "Stock Entry",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "库存盘点",
+   "link_type": "DocType",
+   "link_to": "Stock Reconciliation",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "批次与库存",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "批次档案与拆盘",
+   "link_type": "DocType",
+   "link_to": "Batch",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "批次可用库存",
+   "link_type": "Report",
+   "link_to": "Component Batch Stock",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "库存预警",
+   "link_type": "Report",
+   "link_to": "Component Stock Alerts",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "库存成本台账",
+   "link_type": "Report",
+   "link_to": "Component Inventory Valuation",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "库存报表",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "库存台账",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"库存台账\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "收发存汇总表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"收发存汇总表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "库存周转天数",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"库存周转天数\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "呆滞／超期库存表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"呆滞／超期库存表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "库龄分析表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"库龄分析表\"}",
+   "child": 1
+  }
+ ]
+}

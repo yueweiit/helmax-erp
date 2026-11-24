@@ -1,0 +1,16 @@
+{
+ "doctype": "Report",
+ "name": "Component Item Register",
+ "report_name": "Component Item Register",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "module": "Component Trade",
+ "ref_doctype": "Item",
+ "apply_user_permissions": 1,
+ "roles": [{"role": "Stock Manager"}, {"role": "Accounts Manager"}, {"role": "System Manager"}, {"role":"元器件销售员"}, {"role":"元器件销售经理"}, {"role":"元器件采购员"}, {"role":"元器件仓管员"}, {"role":"元器件财务"}, {"role":"元器件管理员"}],
+ "filters": [
+  {"fieldname":"item_group","label":"物料类别","fieldtype":"Link","options":"Item Group"},
+  {"fieldname":"brand","label":"品牌","fieldtype":"Link","options":"Brand"},
+  {"fieldname":"issues_only","label":"仅显示待补录","fieldtype":"Check","default":"0"}
+ ]
+}

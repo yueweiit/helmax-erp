@@ -1,0 +1,54 @@
+{
+ "doctype": "Report",
+ "name": "Component Voucher Reconciliation",
+ "report_name": "Component Voucher Reconciliation",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "module": "Component Trade",
+ "ref_doctype": "China Accounting Voucher",
+ "apply_user_permissions": 1,
+ "roles": [
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "China Finance Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "filters": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "from_date",
+   "label": "起始日",
+   "fieldtype": "Date",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "to_date",
+   "label": "截止日",
+   "fieldtype": "Date",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "source_type",
+   "label": "业务类型",
+   "fieldtype": "Link",
+   "options": "DocType"
+  }
+ ]
+}

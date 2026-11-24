@@ -1,0 +1,70 @@
+{
+ "doctype": "Workspace Sidebar",
+ "name": "Trade Service",
+ "title": "Trade Service",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "standard": 1,
+ "header_icon": "package-check",
+ "items": [
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Service",
+   "label": "售后与报关",
+   "icon": "package-check"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Component Trade",
+   "label": "贸易首页",
+   "icon": "home"
+  },
+  {
+   "type": "Section Break",
+   "label": "客诉与索赔",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "客户质量问题",
+   "link_type": "DocType",
+   "link_to": "Issue",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "原厂索赔单",
+   "link_type": "DocType",
+   "link_to": "Component Factory Claim",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "原厂赔付结算",
+   "link_type": "DocType",
+   "link_to": "Component Claim Settlement",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "进口与成本",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "进口报关单",
+   "link_type": "DocType",
+   "link_to": "Component Customs Declaration",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "到岸成本单",
+   "link_type": "DocType",
+   "link_to": "Landed Cost Voucher",
+   "child": 1
+  }
+ ]
+}

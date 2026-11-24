@@ -1,0 +1,135 @@
+{
+ "doctype": "DocType",
+ "name": "Component Approval Delegation",
+ "module": "Component Trade",
+ "autoname": "format:DEL-{YYYY}-{#####}",
+ "title_field": "delegator",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "delegator",
+   "label": "委托人",
+   "fieldtype": "Link",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delegate",
+   "label": "受托人",
+   "fieldtype": "Link",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "授权公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_type",
+   "label": "单据类型",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "department",
+   "label": "授权部门",
+   "fieldtype": "Link",
+   "options": "Department"
+  },
+  {
+   "fieldname": "starts_at",
+   "label": "开始时间",
+   "fieldtype": "Datetime",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ends_at",
+   "label": "到期时间",
+   "fieldtype": "Datetime",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "active",
+   "label": "启用委托",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "reason",
+   "label": "委托事由",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "元器件销售员",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "元器件销售经理",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "元器件采购员",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "元器件仓管员",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "元器件财务",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "元器件管理员",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1
+  }
+ ],
+ "field_order": [
+  "delegator",
+  "delegate",
+  "company",
+  "source_type",
+  "department",
+  "starts_at",
+  "ends_at",
+  "active",
+  "reason"
+ ]
+}

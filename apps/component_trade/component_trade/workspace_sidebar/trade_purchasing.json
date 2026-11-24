@@ -1,0 +1,135 @@
+{
+ "doctype": "Workspace Sidebar",
+ "name": "Trade Purchasing",
+ "title": "Trade Purchasing",
+ "app": "component_trade",
+ "module": "Component Trade",
+ "standard": 1,
+ "header_icon": "shopping-cart",
+ "items": [
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Trade Purchasing",
+   "label": "采购",
+   "icon": "shopping-cart"
+  },
+  {
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Component Trade",
+   "label": "贸易首页",
+   "icon": "home"
+  },
+  {
+   "type": "Section Break",
+   "label": "询价与下单",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购询价",
+   "link_type": "DocType",
+   "link_to": "Request for Quotation",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "供应商报价",
+   "link_type": "DocType",
+   "link_to": "Supplier Quotation",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "供应商比价",
+   "link_type": "Report",
+   "link_to": "Component Purchase Comparison",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购订单",
+   "link_type": "DocType",
+   "link_to": "Purchase Order",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购申请",
+   "link_type": "DocType",
+   "link_to": "Material Request",
+   "route_options": "{\"material_request_type\": \"Purchase\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购预算",
+   "link_type": "DocType",
+   "link_to": "Budget",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "到货与退货",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "到货验收",
+   "link_type": "DocType",
+   "link_to": "Component Goods Arrival",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购入库与退货",
+   "link_type": "DocType",
+   "link_to": "Purchase Receipt",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "到货台账",
+   "link_type": "Report",
+   "link_to": "Component Receiving Ledger",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购发票",
+   "link_type": "DocType",
+   "link_to": "Purchase Invoice",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "采购报表",
+   "collapsible": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购明细表",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"采购明细表\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "到货及时率",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"到货及时率\"}",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "采购价格趋势",
+   "link_type": "Report",
+   "link_to": "Component Trade Reports",
+   "route_options": "{\"view\": \"采购价格趋势\"}",
+   "child": 1
+  }
+ ]
+}

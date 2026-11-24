@@ -1,0 +1,201 @@
+{
+ "doctype": "DocType",
+ "name": "Component Customs Declaration",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "declaration_no",
+   "label": "海关报关单号",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "申报日期",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "申报币种",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exchange_rate",
+   "label": "本位币汇率",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "precision": "8",
+   "default": 1
+  },
+  {
+   "fieldname": "revises",
+   "label": "更正原申报",
+   "fieldtype": "Link",
+   "options": "Component Customs Declaration"
+  },
+  {
+   "fieldname": "reason",
+   "label": "更正原因",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "declaration_key",
+   "label": "申报版本键",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "revision",
+   "label": "版本",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lines",
+   "label": "申报明细",
+   "fieldtype": "Table",
+   "options": "Component Customs Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "duty_total",
+   "label": "海关确认关税（本位币）",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "vat_total",
+   "label": "可抵扣进口增值税（本位币）",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "clearing_account",
+   "label": "到岸成本过渡科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "input_account",
+   "label": "进口进项税科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payable_account",
+   "label": "海关应缴款科目",
+   "fieldtype": "Link",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "label": "成本中心",
+   "fieldtype": "Link",
+   "options": "Cost Center",
+   "reqd": 1
+  },
+  {
+   "fieldname": "landed_cost",
+   "label": "到岸成本单",
+   "fieldtype": "Link",
+   "options": "Landed Cost Voucher",
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal",
+   "label": "财务调整分录",
+   "fieldtype": "Link",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocation",
+   "label": "成本分摊与来源",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "company",
+  "declaration_no",
+  "posting_date",
+  "currency",
+  "exchange_rate",
+  "revises",
+  "reason",
+  "declaration_key",
+  "revision",
+  "lines",
+  "duty_total",
+  "vat_total",
+  "clearing_account",
+  "input_account",
+  "payable_account",
+  "cost_center",
+  "landed_cost",
+  "journal",
+  "allocation"
+ ],
+ "permissions": [
+  {
+   "role": "元器件采购员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 0,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "元器件财务",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "China Finance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  }
+ ],
+ "autoname": "format:IMP-{YYYY}-{#####}",
+ "is_submittable": 1,
+ "track_changes": 1
+}

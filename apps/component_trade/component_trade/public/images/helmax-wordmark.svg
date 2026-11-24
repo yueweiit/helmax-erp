@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 179 48" role="img" aria-label="Helmax">
+  <g transform="translate(8 0) skewX(-10)" fill="#0874CD">
+    <path d="M4 7h9v13h16v-9l4-4h5v34h-9V28H13v9l-4 4H4z"/>
+  </g>
+  <text x="52" y="36" font-family="Arial, Helvetica, sans-serif" font-size="38"
+        letter-spacing="-1.5" font-weight="700" fill="#0874CD">Helmax</text>
+</svg>

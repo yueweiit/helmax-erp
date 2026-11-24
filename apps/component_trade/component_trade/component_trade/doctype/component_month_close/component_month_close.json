@@ -1,0 +1,144 @@
+{
+ "doctype": "DocType",
+ "name": "Component Month Close",
+ "module": "Component Trade",
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "from_date",
+   "label": "会计月起始",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_date",
+   "label": "会计月截止",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "state",
+   "label": "状态",
+   "fieldtype": "Select",
+   "options": "准备中\n关账中\n已结账\n已重开",
+   "read_only": 1,
+   "default": "准备中",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "step",
+   "label": "已完成步骤",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_key",
+   "label": "有效期间键",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "unique": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "previous",
+   "label": "前一版结账",
+   "fieldtype": "Link",
+   "options": "Component Month Close",
+   "read_only": 1
+  },
+  {
+   "fieldname": "native_run",
+   "label": "正式结账运行单",
+   "fieldtype": "Link",
+   "options": "China Closing Run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "period_voucher",
+   "label": "损益结转单",
+   "fieldtype": "Link",
+   "options": "Period Closing Voucher",
+   "read_only": 1
+  },
+  {
+   "fieldname": "threshold",
+   "label": "成本突变预警比例（%）",
+   "fieldtype": "Percent",
+   "default": 50
+  },
+  {
+   "fieldname": "accruals",
+   "label": "本期费用与税金计提",
+   "fieldtype": "Table",
+   "options": "Component Closing Accrual"
+  },
+  {
+   "fieldname": "checks",
+   "label": "最近检查／待处理明细",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "results",
+   "label": "七步执行记录",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "company",
+  "from_date",
+  "to_date",
+  "state",
+  "step",
+  "active_key",
+  "previous",
+  "native_run",
+  "period_voucher",
+  "threshold",
+  "accruals",
+  "checks",
+  "results"
+ ],
+ "permissions": [
+  {
+   "role": "元器件财务",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "China Finance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  }
+ ],
+ "autoname": "format:CL-{YYYY}-{#####}",
+ "track_changes": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

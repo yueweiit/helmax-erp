@@ -1,0 +1,265 @@
+/* Share column widths across native list rows. The font determines the width
+   of Chinese names, while a long value can still wrap within its cell. */
+@media (min-width: 768px) {
+	.list-view .frappe-list .result:has(.list-row-head) {
+		display: table;
+		width: 100%;
+		height: auto !important; /* Desk sets a pixel height after each fetch. */
+		border-collapse: collapse;
+	}
+
+	.list-view .frappe-list .result .list-row-container {
+		display: table-row-group;
+	}
+	.list-view .frappe-list :is(.list-row, .list-row-head) {
+		display: table-row;
+		height: var(--list-row-height);
+	}
+	.list-view .frappe-list .result .level-left:not(.checkbox-actions) {
+		display: contents;
+	}
+	.list-view .frappe-list .result .level-left .list-row-col {
+		display: table-cell;
+		vertical-align: middle;
+		white-space: normal;
+		overflow-wrap: anywhere;
+		padding: 4px 8px;
+		width: auto !important; /* Override Desk's per-character pixel estimate. */
+		min-width: 7rem !important;
+		max-width: 26rem;
+	}
+	.list-view .frappe-list .result .level-left .list-subject {
+		min-width: 12rem !important;
+	}
+	.list-view .frappe-list .list-subject > .select-like {
+		float: inline-start;
+	}
+	.list-view .frappe-list .list-subject > .level-item:not(.select-like) {
+		display: block;
+		margin-inline-start: 30px;
+	}
+	.list-view .frappe-list .list-row-col .ellipsis {
+		white-space: normal;
+		overflow-wrap: anywhere;
+		text-overflow: clip;
+	}
+	.list-view .frappe-list .list-row-col:is(.name, .text-right, [class*="_date"]) .ellipsis {
+		white-space: nowrap;
+	}
+	.list-view .frappe-list .result .level-right {
+		display: table-cell;
+		position: static;
+		vertical-align: middle;
+		white-space: nowrap;
+		width: 1%;
+	}
+	.list-view .frappe-list .list-row-head .list-liked-by-me {
+		display: inline-flex;
+	}
+}
+
+.list-view .frappe-list .list-row-col .indicator-pill {
+	max-width: 100%;
+	height: auto;
+	min-height: 20px;
+}
+
+/* A field keeps its own column at every width. The native result container
+   scrolls horizontally while the paging controls stay in the viewport. */
+.list-view .frappe-list .trade-master-list .level-left [data-trade-field] {
+	min-width: var(--master-column-min, 5rem) !important;
+	max-width: 24rem;
+	padding: 5px 8px;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+	vertical-align: middle;
+}
+.trade-master-list .list-subject {
+	--master-column-min: 13rem;
+}
+.trade-master-list :is([data-trade-field="name"], [data-trade-field="default_manufacturer_part_no"],
+	[data-trade-field="trade_stock_account"], [data-trade-field="trade_bank_number"],
+	[data-trade-field="trade_emails"]) {
+	--master-column-min: 9rem;
+}
+.trade-master-list :is([data-trade-field="description"], [data-trade-field="trade_addresses"]) {
+	--master-column-min: 14rem;
+}
+.list-view .frappe-list .trade-master-list .list-row-head [data-trade-field] {
+	white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+	.list-view .frappe-list .result.trade-master-list:has(.list-row-head) {
+		display: table;
+		width: 100%;
+		height: auto !important; /* Desk records desktop row heights before a resize. */
+		border-collapse: collapse;
+	}
+	.trade-master-list .list-row-container {
+		display: table-row-group;
+	}
+	.trade-master-list :is(.list-row, .list-row-head) {
+		display: table-row;
+		height: var(--list-row-height);
+	}
+	.list-view .frappe-list .result-container .trade-master-list .list-row-container
+		:is(.list-row, .list-row-head) > .level-left:not(.checkbox-actions) {
+		display: contents;
+	}
+	.list-view .frappe-list .trade-master-list .level-left [data-trade-field] {
+		display: table-cell;
+		width: auto !important;
+	}
+	.trade-master-list .list-subject > .select-like {
+		float: inline-start;
+	}
+	.trade-master-list .list-subject > .level-item:not(.select-like) {
+		display: block;
+		margin-inline-start: 30px;
+	}
+	.trade-master-list .list-subject a {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	.list-view .frappe-list .trade-master-list .level-right {
+		display: table-cell;
+		position: static;
+		width: 1%;
+		white-space: nowrap;
+	}
+	/* The mobile activity area also draws the status already shown in its own column. */
+	.trade-master-list .list-row .level-right > .visible-xs {
+		display: none !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.list-view .frappe-list .list-row .list-subject > .level-item:not(.select-like) {
+		min-width: 0;
+		flex-shrink: 1;
+	}
+	.list-view .frappe-list .list-row-col.ellipsis,
+	.list-view .frappe-list .list-row-col .ellipsis {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+}
+
+.trade-rfq-list .rfq-item,
+.trade-rfq-list .rfq-supplier {
+	display: grid;
+	align-items: baseline;
+	gap: 0.75rem;
+}
+.trade-rfq-list .rfq-item {
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.trade-rfq-list .rfq-supplier {
+	grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1.45fr);
+}
+.trade-rfq-list .list-row :is(.rfq-item, .rfq-supplier) {
+	padding-block: 0.45rem;
+}
+.trade-rfq-list :is(.rfq-item + .rfq-item, .rfq-supplier + .rfq-supplier) {
+	border-top: 1px solid var(--border-color);
+}
+.trade-rfq-list small {
+	display: block;
+	color: var(--text-muted);
+	font-size: var(--text-xs);
+}
+.trade-rfq-list .rfq-document-meta {
+	margin: 0.3rem 0 0 30px;
+	color: var(--text-muted);
+	font-size: var(--text-xs);
+}
+.trade-rfq-list .rfq-quantity,
+.trade-rfq-list .rfq-prices {
+	font-variant-numeric: tabular-nums;
+}
+.trade-rfq-list .rfq-offer + .rfq-offer {
+	margin-top: 0.3rem;
+}
+.trade-rfq-list .rfq-offer > span {
+	color: var(--text-muted);
+	margin-inline-end: 0.35rem;
+}
+.trade-rfq-list .rfq-offer a {
+	display: inline-block;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+@media (min-width: 768px) {
+	.list-view .frappe-list .trade-rfq-list .level-left .rfq-items {
+		min-width: 14rem !important;
+	}
+	.list-view .frappe-list .trade-rfq-list .level-left .rfq-responses {
+		min-width: 28rem !important;
+		max-width: none;
+	}
+}
+@media (max-width: 767px) {
+	.list-view .frappe-list .result.trade-rfq-list {
+		height: auto !important;
+	}
+	.trade-rfq-list .list-row-head :is(.rfq-items, .rfq-responses) {
+		display: none;
+	}
+	.list-view .frappe-list .trade-rfq-list .list-row {
+		height: auto;
+		display: block;
+		padding-block: 0.7rem;
+	}
+	.list-view .frappe-list .trade-rfq-list .list-row .level-left {
+		display: block;
+		white-space: normal;
+	}
+	.list-view .frappe-list .trade-rfq-list .list-row .list-row-col {
+		width: 100% !important;
+		max-width: none;
+		padding-inline: 0;
+		overflow-wrap: anywhere;
+	}
+	.list-view .frappe-list .trade-rfq-list .list-row .list-subject {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		column-gap: 0.45rem;
+	}
+	.trade-rfq-list .list-subject > .level-item {
+		justify-self: start;
+	}
+	.trade-rfq-list .rfq-document-meta {
+		grid-column: 2;
+		margin-inline-start: 0;
+	}
+	.trade-rfq-list .rfq-document-meta small {
+		display: inline;
+		margin-inline-start: 0.4rem;
+	}
+	.trade-rfq-list .list-row .rfq-item > :first-child::before,
+	.trade-rfq-list .list-row .rfq-quantity::before {
+		display: block;
+		color: var(--text-muted);
+		font-size: var(--text-xs);
+		content: "元器件型号";
+	}
+	.trade-rfq-list .list-row .rfq-quantity::before {
+		content: "询价数量";
+	}
+	.trade-rfq-list .list-row .rfq-supplier {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.15rem 0.5rem;
+	}
+	.trade-rfq-list .rfq-supplier .rfq-prices {
+		grid-column: 1 / -1;
+	}
+	.list-view .frappe-list .trade-rfq-list .list-row > .level-right {
+		position: static;
+		height: auto;
+	}
+	.trade-rfq-list .list-row > .level-right > .visible-xs {
+		display: none !important;
+	}
+}

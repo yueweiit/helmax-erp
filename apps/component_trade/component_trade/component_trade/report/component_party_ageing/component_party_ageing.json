@@ -1,0 +1,48 @@
+{
+ "doctype": "Report",
+ "name": "Component Party Ageing",
+ "report_name": "Component Party Ageing",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "module": "Component Trade",
+ "ref_doctype": "Payment Ledger Entry",
+ "apply_user_permissions": 1,
+ "roles": [
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ],
+ "filters": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "mandatory": 1
+  },
+  {
+   "fieldname": "report_date",
+   "label": "报告日",
+   "fieldtype": "Date",
+   "mandatory": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "side",
+   "label": "往来方向",
+   "fieldtype": "Select",
+   "options": "应收\n应付",
+   "default": "应收",
+   "mandatory": 1
+  }
+ ]
+}

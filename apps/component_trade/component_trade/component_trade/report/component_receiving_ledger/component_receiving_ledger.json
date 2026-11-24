@@ -1,0 +1,44 @@
+{
+ "doctype": "Report",
+ "name": "Component Receiving Ledger",
+ "report_name": "Component Receiving Ledger",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "module": "Component Trade",
+ "ref_doctype": "Purchase Order",
+ "apply_user_permissions": 1,
+ "roles": [
+  {
+   "role": "元器件采购员"
+  },
+  {
+   "role": "元器件财务"
+  },
+  {
+   "role": "元器件管理员"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "filters": [
+  {
+   "fieldname": "company",
+   "label": "公司",
+   "fieldtype": "Link",
+   "options": "Company"
+  },
+  {
+   "fieldname": "purchase_order",
+   "label": "采购单",
+   "fieldtype": "Link",
+   "options": "Purchase Order"
+  },
+  {
+   "fieldname": "supplier",
+   "label": "供应商",
+   "fieldtype": "Link",
+   "options": "Supplier"
+  }
+ ]
+}
