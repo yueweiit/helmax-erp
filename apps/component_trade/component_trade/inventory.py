@@ -112,6 +112,15 @@ def is_available_warehouse(name):
 	)
 
 
+def effective_issue_date(ledger_date, voucher_type, purpose=None, is_return=0):
+	"""Return the date that should reset component idle age, excluding transfers and returns."""
+	if is_return:
+		return False
+	return voucher_type in ("Delivery Note", "Sales Invoice") or (
+		voucher_type == "Stock Entry" and purpose == "Material Issue"
+	)
+
+
 def protect_reservation(doc, method=None):
 	if not is_available_warehouse(doc.warehouse):
 		frappe.throw("待检或不合格库存不能预留。")
@@ -184,6 +193,9 @@ def split_reel(batch, warehouse, qty, new_batch):
 		}
 	)
 	doc.insert()
+	from component_trade.draft_alerts import notify_generated_draft
+
+	notify_generated_draft(doc)
 	from component_trade.approval import department_for, matched_rule
 
 	if not matched_rule(doc, department_for(doc)):
@@ -224,12 +236,14 @@ def batch_status(filters):
 	balances = frappe.db.sql(
 		"""SELECT s.warehouse,s.item_code,COALESCE(e.batch_no,s.batch_no) batch,
 		SUM(CASE WHEN e.name IS NULL THEN s.actual_qty ELSE e.qty END) qty,
-		MAX(CASE WHEN s.actual_qty<0 AND (s.voucher_type='Delivery Note' OR s.voucher_type='Sales Invoice'
+		MAX(CASE WHEN s.actual_qty<0 AND (
+		 s.voucher_type='Delivery Note' OR (s.voucher_type='Sales Invoice' AND IFNULL(si.is_return,0)=0)
 		 OR (s.voucher_type='Stock Entry' AND m.purpose='Material Issue')) THEN s.posting_date END) last_issue
 		FROM `tabStock Ledger Entry` s
 		JOIN `tabItem` i ON i.name=s.item_code JOIN `tabItem Group` g ON g.name=i.item_group AND g.custom_component_group=1
 		LEFT JOIN `tabSerial and Batch Entry` e ON e.parent=s.serial_and_batch_bundle AND e.parenttype='Serial and Batch Bundle'
 		LEFT JOIN `tabStock Entry` m ON m.name=s.voucher_no AND s.voucher_type='Stock Entry'
+		LEFT JOIN `tabSales Invoice` si ON si.name=s.voucher_no AND s.voucher_type='Sales Invoice'
 		WHERE s.is_cancelled=0 AND s.warehouse IN %(warehouses)s AND (%(item)s='' OR s.item_code=%(item)s)
 		AND (%(batch)s='' OR COALESCE(e.batch_no,s.batch_no)=%(batch)s)
 		GROUP BY s.warehouse,s.item_code,COALESCE(e.batch_no,s.batch_no) HAVING ABS(qty)>0.000001""",
@@ -285,12 +299,12 @@ def warnings(filters, at=None):
 	for r in values:
 		totals[r.item_code] += r.available
 		item = frappe.get_cached_doc("Item", r.item_code)
-		age_date = r.last_issue or r.arrived
+		age_date = r.get("last_issue") or r.arrived
 		age = date_diff(at.date(), age_date) if age_date else None
 		reasons = []
-		if r.expiry and getdate(r.expiry) < at.date():
+		if r.qty > 0 and r.expiry and getdate(r.expiry) < at.date():
 			reasons.append("已超保质期")
-		if age is not None and age >= (item.get("custom_component_idle_days") or 180):
+		if r.qty > 0 and age is not None and age >= (item.get("custom_component_idle_days") or 180):
 			reasons.append("呆滞库存")
 		if (
 			r.opened
@@ -357,3 +371,86 @@ def notify_warnings():
 					).insert(ignore_permissions=True)
 		finally:
 			frappe.set_user(previous_user)
+
+
+def create_safety_stock_requests():
+	"""Create draft purchase requests for component items below their manual safety stock."""
+	companies = frappe.get_all("Company", pluck="name")
+	if not companies:
+		return []
+	created = []
+	for company in companies:
+		items = frappe.get_all(
+			"Item",
+			filters={
+				"disabled": 0,
+				"is_stock_item": 1,
+				"safety_stock": [">", 0],
+			},
+			fields=["name", "safety_stock", "stock_uom", "default_material_request_type"],
+			limit=0,
+		)
+		if not items:
+			continue
+		item_names = [
+			item.name
+			for item in items
+			if is_component_group(frappe.get_cached_value("Item", item.name, "item_group"))
+		]
+		if not item_names:
+			continue
+		stock = frappe.db.sql(
+			"""SELECT item_code, SUM(actual_qty) qty FROM `tabStock Ledger Entry`
+			WHERE company=%s AND is_cancelled=0 AND item_code IN %s GROUP BY item_code""",
+			(company, tuple(item_names)),
+			as_dict=True,
+		)
+		stock_by_item = {row.item_code: flt(row.qty) for row in stock}
+		open_requests = frappe.db.sql(
+			"""SELECT mri.item_code, SUM(GREATEST(mri.stock_qty - COALESCE(mri.ordered_qty, 0), 0)) qty
+			FROM `tabMaterial Request Item` mri
+			JOIN `tabMaterial Request` mr ON mr.name=mri.parent
+			WHERE mr.company=%s AND mr.material_request_type='Purchase' AND mr.docstatus<2
+			AND mr.status NOT IN ('Stopped','Cancelled','Closed') AND mri.item_code IN %s
+			GROUP BY mri.item_code""",
+			(company, tuple(item_names)),
+			as_dict=True,
+		)
+		requested_by_item = {row.item_code: flt(row.qty) for row in open_requests}
+		request_items = []
+		for item in items:
+			if item.name not in item_names or item.default_material_request_type != "Purchase":
+				continue
+			total_qty = stock_by_item.get(item.name, 0)
+			uncovered = flt(item.safety_stock) - total_qty - requested_by_item.get(item.name, 0)
+			if uncovered <= 0:
+				continue
+			request_items.append(
+				{
+					"item_code": item.name,
+					"qty": uncovered,
+					"schedule_date": today(),
+					"uom": item.stock_uom,
+					"stock_uom": item.stock_uom,
+					"conversion_factor": 1,
+				}
+			)
+		if not request_items:
+			continue
+		request = frappe.get_doc(
+			{
+				"doctype": "Material Request",
+				"company": company,
+				"material_request_type": "Purchase",
+				"transaction_date": today(),
+				"schedule_date": today(),
+				"items": request_items,
+				"remarks": "系统根据物料手工维护的安全库存自动生成，请采购人员核对后提交。",
+			}
+		)
+		request.insert(ignore_permissions=True)
+		from component_trade.draft_alerts import notify_generated_draft
+
+		notify_generated_draft(request)
+		created.append(request.name)
+	return created

@@ -36,3 +36,11 @@ Trade Finance,财务结算
 Trade Service,售后与报关
 Trade Management,报表与权限
 Component Alternative Group,替代料组
+New Payment Entry,新建首付款凭证
+Missing Fields,必填字段信息缺失
+Please fill the following mandatory fields before saving:,保存前请填写以下必填字段：
+{0} is required.,必须填写{0}。
+"In {0}, {1} is required in every row.","在“{0}”中，每一行都必须填写“{1}”。"
+"In {0}, {1} is required in row {2}.","在“{0}”中，第 {2} 行必须填写“{1}”。"
+"In {0}, {1} is required in rows {2}.","在“{0}”中，第 {2} 行必须填写“{1}”。"
+"In {0}, {1} is required in {2} rows.","在“{0}”中，共有 {2} 行必须填写“{1}”。"

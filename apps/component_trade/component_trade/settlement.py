@@ -25,7 +25,22 @@ def settlement_fields():
 		"Bank Transaction": [
 			field("unmatched_reason", "Small Text", "未达账原因", "description", allow_on_submit=1)
 		],
+		"Payment Request": [
+			field(
+				"send_email_notification",
+				"Check",
+				"发送邮件通知",
+				"email_to",
+				default="0",
+				description="开启后，提交申请时向收件人发送付款通知；关闭时不发送邮件。",
+			)
+		],
 	}
+
+
+def configure_payment_request_email(doc, method=None):
+	# ERPNext's hidden mute_email field defaults to sending. Trade requests opt in instead.
+	doc.mute_email = 0 if doc.get("custom_component_send_email_notification") else 1
 
 
 def finance_access():
@@ -77,6 +92,118 @@ def check_allocations(doc, method=None, at_post=False):
 		)
 		if abs(amount) > abs(remaining) or amount * remaining < 0:
 			frappe.throw(f"{name} 的待核销余额为 {remaining:g}，请核对已审核的收付款。")
+
+
+def _invoice_posting_state(invoice):
+	if not invoice.get("custom_component_defer_gl"):
+		return {"ready": True, "code": "READY", "stage": "已记账"}
+	voucher = frappe.db.get_value(
+		"China Accounting Voucher",
+		{"source_key": f"Posting|{invoice.doctype}|{invoice.name}"},
+		["name", "docstatus", "custom_component_review_state"],
+		as_dict=True,
+	)
+	posted = frappe.db.exists(
+		"GL Entry",
+		{"voucher_type": invoice.doctype, "voucher_no": invoice.name, "is_cancelled": 0},
+	)
+	if posted and voucher and voucher.docstatus == 1:
+		return {"ready": True, "code": "READY", "stage": "已记账", "voucher": voucher.name}
+	if not voucher:
+		return {
+			"ready": False,
+			"code": "INVOICE_VOUCHER_MISSING",
+			"stage": "凭证缺失",
+			"next_action": "联系财务检查发票凭证",
+		}
+	stage = voucher.custom_component_review_state or "待复核"
+	code = "INVOICE_VOUCHER_PENDING_POST" if stage == "已复核" else "INVOICE_VOUCHER_PENDING_REVIEW"
+	return {
+		"ready": False,
+		"code": code,
+		"stage": "待记账" if stage == "已复核" else "待复核",
+		"next_action": "独立记账员过账" if stage == "已复核" else "财务复核",
+		"voucher": voucher.name,
+	}
+
+
+@frappe.whitelist()
+def check_invoice_receipt_readiness(invoice_name):
+	invoice = frappe.get_doc("Sales Invoice", invoice_name)
+	invoice.check_permission("read")
+	if invoice.docstatus != 1 or invoice.is_return:
+		frappe.throw("仅可为已提交的销售发票创建收款凭证。")
+	result = _invoice_posting_state(invoice)
+	if result.get("voucher") and not frappe.has_permission(
+		"China Accounting Voucher", "read", result["voucher"]
+	):
+		result.pop("voucher", None)
+	return result
+
+
+def _default_receipt_account(invoice):
+	bank_account = frappe.get_cached_value("Company", invoice.company, "default_bank_account")
+	if bank_account:
+		account = frappe.db.get_value("Bank Account", bank_account, "account")
+		if account:
+			return account
+	return None
+
+
+@frappe.whitelist()
+def get_receipt_prerequisites(invoice_name, account=None):
+	invoice = frappe.get_doc("Sales Invoice", invoice_name)
+	invoice.check_permission("read")
+	if invoice.docstatus != 1 or invoice.is_return:
+		frappe.throw("仅可为已提交的销售发票创建收款凭证。")
+	account = account or _default_receipt_account(invoice)
+	account_type = frappe.get_cached_value("Account", account, "account_type") if account else None
+	return {
+		"account": account,
+		"account_type": account_type,
+		"requires_bank_reference": account_type == "Bank",
+		"reference_date": today(),
+	}
+
+
+@frappe.whitelist()
+def get_settleable_invoices(doctype, company, party=None):
+	"""Return outstanding invoices whose receivable/payable entry is formally posted."""
+	config = {
+		"Sales Invoice": ("customer", "Customer"),
+		"Purchase Invoice": ("supplier", "Supplier"),
+	}
+	if doctype not in config:
+		frappe.throw("仅支持销售应收单和采购应付单。")
+	party_field, party_type = config[doctype]
+	filters = {"company": company, "docstatus": 1, "outstanding_amount": [">", 0]}
+	if party:
+		filters[party_field] = party
+	rows = frappe.get_list(
+		doctype,
+		filters=filters,
+		fields=["name", party_field, "custom_component_defer_gl"],
+		limit_page_length=0,
+	)
+	posted = (
+		set(
+			frappe.get_all(
+				"GL Entry",
+				filters={
+					"voucher_type": doctype,
+					"voucher_no": ["in", [row.name for row in rows]],
+					"party_type": party_type,
+					"is_cancelled": 0,
+				},
+				pluck="voucher_no",
+			)
+		)
+		if rows
+		else set()
+	)
+	eligible = [row.name for row in rows if not row.custom_component_defer_gl or row.name in posted]
+	pending = [row.name for row in rows if row.custom_component_defer_gl and row.name not in posted]
+	return {"eligible": eligible, "pending": pending}
 
 
 def age_bucket(days):

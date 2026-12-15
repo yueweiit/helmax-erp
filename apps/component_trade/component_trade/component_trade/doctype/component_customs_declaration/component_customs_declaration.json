@@ -4,6 +4,10 @@
  "module": "Component Trade",
  "fields": [
   {
+   "fieldname": "identity_row_1",
+   "fieldtype": "Section Break"
+  },
+  {
    "fieldname": "company",
    "label": "公司",
    "fieldtype": "Link",
@@ -12,11 +16,19 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "identity_column_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "declaration_no",
    "label": "海关报关单号",
    "fieldtype": "Data",
    "reqd": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "identity_row_2",
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "posting_date",
@@ -27,11 +39,19 @@
    "default": "Today"
   },
   {
+   "fieldname": "identity_column_2",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "currency",
    "label": "申报币种",
    "fieldtype": "Link",
    "options": "Currency",
    "reqd": 1
+  },
+  {
+   "fieldname": "identity_row_3",
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "exchange_rate",
@@ -42,10 +62,18 @@
    "default": 1
   },
   {
+   "fieldname": "identity_column_3",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "revises",
    "label": "更正原申报",
    "fieldtype": "Link",
    "options": "Component Customs Declaration"
+  },
+  {
+   "fieldname": "reason_section",
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "reason",
@@ -74,14 +102,26 @@
    "reqd": 1
   },
   {
+   "fieldname": "costs_row_1",
+   "fieldtype": "Section Break"
+  },
+  {
    "fieldname": "duty_total",
    "label": "海关确认关税（本位币）",
    "fieldtype": "Currency"
   },
   {
+   "fieldname": "costs_column_1",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "vat_total",
    "label": "可抵扣进口增值税（本位币）",
    "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "costs_row_2",
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "clearing_account",
@@ -91,6 +131,10 @@
    "reqd": 1
   },
   {
+   "fieldname": "costs_column_2",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "input_account",
    "label": "进口进项税科目",
    "fieldtype": "Link",
@@ -98,11 +142,19 @@
    "reqd": 1
   },
   {
+   "fieldname": "costs_row_3",
+   "fieldtype": "Section Break"
+  },
+  {
    "fieldname": "payable_account",
    "label": "海关应缴款科目",
    "fieldtype": "Link",
    "options": "Account",
    "reqd": 1
+  },
+  {
+   "fieldname": "costs_column_3",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "cost_center",
@@ -133,21 +185,34 @@
   }
  ],
  "field_order": [
+  "identity_row_1",
   "company",
+  "identity_column_1",
   "declaration_no",
+  "identity_row_2",
   "posting_date",
+  "identity_column_2",
   "currency",
+  "identity_row_3",
   "exchange_rate",
+  "identity_column_3",
   "revises",
+  "reason_section",
   "reason",
   "declaration_key",
   "revision",
   "lines",
+  "costs_row_1",
   "duty_total",
+  "costs_column_1",
   "vat_total",
+  "costs_row_2",
   "clearing_account",
+  "costs_column_2",
   "input_account",
+  "costs_row_3",
   "payable_account",
+  "costs_column_3",
   "cost_center",
   "landed_cost",
   "journal",

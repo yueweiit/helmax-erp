@@ -271,5 +271,8 @@ def shortage_request(name):
 		frappe.throw("原申请余额与销售行不符，请核对已关闭或已取消的补货单。")
 	request.material_request_type = "Purchase"
 	request.insert()
+	from component_trade.draft_alerts import notify_generated_draft
+
+	notify_generated_draft(request)
 	audit.record(so, "申请缺口采购", changes={"采购申请": request.name, "缺少库存数量": short})
 	return request.name

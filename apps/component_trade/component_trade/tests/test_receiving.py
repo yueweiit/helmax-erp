@@ -64,14 +64,25 @@ class TestProcurement(IntegrationTestCase):
 		doc.submit()
 		return doc
 
+	def test_purchase_order_core_fields_and_pending_quantity(self):
+		meta = frappe.get_meta("Purchase Order Item")
+		self.assertTrue(meta.get_field("custom_component_pending_qty").read_only)
+		self.assertTrue(meta.get_field("custom_component_pending_qty").in_list_view)
+		self.assertEqual(receiving.pending_quantity(frappe._dict(qty=12, received_qty=5)), 7)
+		self.assertEqual(receiving.pending_quantity(frappe._dict(qty=12, received_qty=15)), 0)
+
 	def test_split_receipts_and_financial_review(self):
 		po = self.approve(self.order())
 		first = self.receive(po, 60, 55)
+		row = po.reload().items[0]
+		self.assertEqual((row.received_qty, row.custom_component_pending_qty), (55, 45))
 		s = receiving.quantities(po.name)[po.items[0].name]
 		self.assertEqual(
 			(s.notified, s.arrived, s.qualified, s.rejected, s.putaway, s.committed), (60, 60, 55, 5, 55, 60)
 		)
 		second = self.receive(po, 40, 40)
+		row = po.reload().items[0]
+		self.assertEqual((row.received_qty, row.custom_component_pending_qty), (95, 5))
 		self.assertNotEqual(first.receipt, second.receipt)
 		s = receiving.quantities(po.name)[po.items[0].name]
 		self.assertEqual(

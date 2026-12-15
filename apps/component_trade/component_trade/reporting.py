@@ -6,7 +6,7 @@ from collections import defaultdict
 import frappe
 from frappe.utils import date_diff, flt, getdate
 
-from component_trade import access
+from component_trade import access, inventory
 from component_trade.report_context import period_filters
 from component_trade.settlement import ageing, finance_access, require_finance
 
@@ -47,6 +47,8 @@ LABELS = {
 	"turnover": "周转天数",
 	"arrived": "到货日",
 	"expiry": "到期日",
+	"last_issue": "最近出库日",
+	"idle_days": "未出库天数",
 	"on_time": "按期到货数量",
 	"due_qty": "本期应到数量",
 	"metric": "指标",
@@ -100,6 +102,7 @@ NUM = {
 	"ending",
 	"turnover",
 	"days",
+	"idle_days",
 	"on_time",
 	"due_qty",
 	"value",
@@ -133,7 +136,7 @@ def columns(keys):
 			else "Percent"
 			if k == "percent"
 			else "Date"
-			if k in {"day", "arrived", "expiry"}
+			if k in {"day", "arrived", "expiry", "last_issue"}
 			else "Data",
 			"options": LINK.get(k),
 			"width": 170 if k in {"source", "batch", "statement", "version"} else 140 if k in LINK else 108,
@@ -460,6 +463,7 @@ def stock_rows(f, history=False, page=0):
 			"warehouse",
 			"batch_no as batch",
 			"serial_and_batch_bundle",
+			"voucher_type",
 			"actual_qty as qty",
 			"stock_value_difference as movement",
 			"qty_after_transaction as ending",
@@ -494,6 +498,33 @@ def inventory_data(f, page=0):
 		), rows
 	if f.view in STOCK[3:]:
 		rows = stock_rows(f, True)
+		return_flags = {}
+		for doctype in ("Delivery Note", "Sales Invoice"):
+			vouchers = list({r.source for r in rows if r.voucher_type == doctype})
+			if vouchers:
+				return_flags.update(
+					{
+						r.name: r.is_return
+						for r in frappe.get_all(
+							doctype,
+							filters={"name": ["in", vouchers]},
+							fields=["name", "is_return"],
+							limit=0,
+						)
+					}
+				)
+		entry_info = {}
+		entries = [r for r in rows if r.voucher_type == "Stock Entry"]
+		if entries:
+			entry_info = {
+				doc.name: doc
+				for doc in frappe.get_all(
+					"Stock Entry",
+					filters={"name": ["in", list({r.source for r in entries})]},
+					fields=["name", "purpose"],
+					limit=0,
+				)
+			}
 		groups = {}
 		for r in rows:
 			entries = (
@@ -520,7 +551,11 @@ def inventory_data(f, page=0):
 					},
 				)
 				line["ending"] += e.qty
-				if e.qty < 0 and r.dt != "Stock Reconciliation":
+				purpose = entry_info.get(r.source, {}).get("purpose")
+				movement_qty = e.qty if r.serial_and_batch_bundle else r.qty
+				if movement_qty < 0 and inventory.effective_issue_date(
+					r.day, r.voucher_type, purpose, return_flags.get(r.source, 0)
+				):
 					line["last"] = r.day
 		result = []
 		for (_, _, b), row in groups.items():
@@ -528,9 +563,15 @@ def inventory_data(f, page=0):
 				continue
 			batch = frappe.get_cached_doc("Batch", b)
 			arr = batch.get("custom_component_arrived_on") or row["first"]
-			row.update(arrived=arr, expiry=batch.expiry_date, days=date_diff(f.to_date, arr))
+			row.update(
+				arrived=arr,
+				expiry=batch.expiry_date,
+				days=date_diff(f.to_date, arr),
+				last_issue=row["last"],
+			)
 			item = frappe.get_cached_doc("Item", row["item_code"])
 			age = date_diff(f.to_date, row["last"] or arr)
+			row["idle_days"] = age
 			reasons = []
 			if age >= (item.get("custom_component_idle_days") or 180):
 				reasons.append("呆滞")
@@ -539,7 +580,7 @@ def inventory_data(f, page=0):
 			row["reason"] = "、".join(reasons)
 			if f.view == STOCK[4] or reasons:
 				result.append(row)
-		return "item_code warehouse batch arrived expiry ending days reason", result
+		return "item_code warehouse batch arrived expiry ending days idle_days last_issue reason", result
 	scope = inventory_scope(f)
 	data = []
 	if scope:
@@ -678,6 +719,21 @@ def execute(filters=None):
 				{"metric": label, "value": sum(flt(d.get(amount)) for d in detail), "report_view": view}
 			)
 	cols = columns(keys)
+	if f.view == STOCK[3]:
+		labels = {
+			"item_code": "物料编码",
+			"warehouse": "仓库",
+			"batch": "批次",
+			"arrived": "到货日期",
+			"expiry": "保质期截止日",
+			"ending": "结存数量",
+			"days": "库存天数",
+			"idle_days": "未出库天数",
+			"last_issue": "最近出库日期",
+			"reason": "预警类型",
+		}
+		for col in cols:
+			col["label"] = labels.get(col["fieldname"], col["label"])
 	# Only the projected fields may leave the server, including the raw report API and Excel.
 	visible = set(keys.split()) | {"dt", "report_view"}
 	result = [{k: v for k, v in row.items() if k in visible} for row in rows]
@@ -718,7 +774,7 @@ def execute(filters=None):
 		None,
 	)
 	chart = None
-	if metric and label and result:
+	if metric and label and result and f.view != STOCK[2]:
 		top = grouped(result, [label], [metric])
 		top.sort(key=lambda r: abs(r[metric]), reverse=True)
 		top = top[:10]

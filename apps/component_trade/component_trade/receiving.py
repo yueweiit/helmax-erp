@@ -39,11 +39,34 @@ def purchasing_fields():
 				"supplier_quotation_item",
 				read_only=1,
 				options="currency",
+			),
+			field(
+				"pending_qty",
+				"Float",
+				"未到货数量",
+				"received_qty",
+				read_only=1,
+				no_copy=1,
+				in_list_view=1,
+				columns=1,
+				default="0",
 			)
 		],
 		"Purchase Order": [
 			field("breach", "Small Text", "违约或关闭说明", "custom_component_change_reason"),
 			field("liable_party", "Data", "责任方", "custom_component_breach"),
+			field(
+				"po_state",
+				"Select",
+				"采购业务状态",
+				"status",
+				options="草稿\n待审核\n已审核\n部分到货\n已到货\n已关闭\n已作废\n已取消",
+				default="草稿",
+				read_only=1,
+				no_copy=1,
+				in_list_view=1,
+				search_index=1,
+			),
 		],
 		"Batch": [
 			field("original_lot", "Data", "原厂批号", "batch_id", search_index=1),
@@ -51,6 +74,34 @@ def purchasing_fields():
 			field("arrived_on", "Date", "到货日期", "manufacturing_date"),
 		],
 	}
+
+
+def pending_quantity(row):
+	precision_fn = getattr(row, "precision", None)
+	precision = precision_fn("qty") if callable(precision_fn) else None
+	return flt(max(0, flt(row.get("qty")) - flt(row.get("received_qty"))), precision)
+
+
+def set_pending_quantities(doc, method=None):
+	for row in doc.get("items") or []:
+		row.custom_component_pending_qty = pending_quantity(row)
+
+
+def sync_pending_quantities(receipt, method=None):
+	item_names = {row.purchase_order_item for row in receipt.items if row.purchase_order_item}
+	for name in item_names:
+		row = frappe.db.get_value(
+			"Purchase Order Item", name, ["qty", "received_qty"], as_dict=True
+		)
+		if row:
+			frappe.db.set_value(
+				"Purchase Order Item",
+				name,
+				"custom_component_pending_qty",
+				pending_quantity(row),
+				update_modified=False,
+			)
+			frappe.clear_document_cache("Purchase Order Item", name)
 
 
 def quantities(order, exclude=None, lock=False):
@@ -255,6 +306,9 @@ def accept(notice):
 	)
 	if not needs_inspection and not matched_rule(receipt, department_for(receipt)):
 		receipt.submit()
+	from component_trade.draft_alerts import notify_generated_draft
+
+	notify_generated_draft(receipt)
 	audit.record(notice, "到货验收", notice.remarks, {"合格入库单": receipt.name})
 
 
@@ -449,4 +503,14 @@ def close_remaining(name, reason, responsible):
 			)
 			po.update_status("Closed")
 			audit.record(po, "关闭采购余量", reason, {"责任方": responsible})
+			from component_trade.purchase_order_state import sync_po_business_state
+
+			sync_po_business_state(name, event="close", reason=reason, responsible=responsible)
 	return po.name
+
+
+@frappe.whitelist(methods=["POST"])
+def void_draft(name, reason):
+	from component_trade.purchase_order_state import void_draft as void_po_draft
+
+	return void_po_draft(name, reason)

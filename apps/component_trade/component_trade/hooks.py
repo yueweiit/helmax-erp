@@ -15,7 +15,7 @@ app_description = "电子元器件贸易管理扩展"
 required_apps = ["erpnext", "china_finance"]
 role_home_page = dict.fromkeys(sorted(_TRADE_ROLES), "desk/component-trade")
 boot_session = "component_trade.navigation.add_trade_context"
-app_include_js = ["/assets/component_trade/js/trade_desk.js?v=20261123.1"]
+app_include_js = ["/assets/component_trade/js/trade_desk.js?v=20261211.2"]
 doctype_list_js = dict.fromkeys(("Item", "Customer", "Supplier"), "public/js/master_list.js")
 doctype_list_js["Request for Quotation"] = "public/js/rfq_list.js"
 app_include_css = [
@@ -106,6 +106,8 @@ for _dt in sorted(_SCOPED):
 	_events = doc_events.setdefault(_dt, {})
 	_previous = _events.get("validate")
 	_events["validate"] = ([_previous] if _previous else []) + ["component_trade.access.validate_scope"]
+_events = doc_events["Request for Quotation"]
+_events["validate"] = list(_events.get("validate", [])) + ["component_trade.rfq_suppliers.validate_rfq_suppliers"]
 for _dt in sorted(_SECURITY_FIELDS):
 	_events = doc_events.setdefault(_dt, {})
 	_previous = _events.get("on_update")
@@ -136,6 +138,9 @@ for _dt in ("Stock Settings", "Item"):
 	doc_events[_dt]["before_save"] = "component_trade.audit.check_stock_exception"
 
 doctype_js["Component Approval Request"] = "public/js/approval_request.js"
+doctype_js["Component Payment Reversal Request"] = "public/js/payment_reversal_request.js"
+permission_query_conditions["Component Payment Reversal Request"] = "component_trade.payment_reversal.query"
+has_permission["Component Payment Reversal Request"] = "component_trade.payment_reversal.permission"
 permission_query_conditions["Component Approval Request"] = "component_trade.approval.query"
 has_permission["Component Approval Request"] = "component_trade.approval.permission"
 for _dt in sorted(_APPROVED_SOURCES):
@@ -144,13 +149,52 @@ for _dt in sorted(_APPROVED_SOURCES):
 	_events["before_submit"] = "component_trade.approval.require_approval"
 	doctype_js[_dt] = "public/js/controlled_action.js"
 scheduler_events = {"cron": {"*/5 * * * *": ["component_trade.approval.remind_overdue"]}}
-scheduler_events["daily"] = ["component_trade.inventory.notify_warnings"]
+scheduler_events["daily"] = [
+	"component_trade.inventory.notify_warnings",
+	"component_trade.inventory.create_safety_stock_requests",
+]
 doc_events["Batch"]["before_save"] = "component_trade.inventory.batch_dates"
 doc_events["Stock Reservation Entry"] = {"before_submit": "component_trade.inventory.protect_reservation"}
 doctype_js["Batch"] = "public/js/batch.js"
 doc_events["Purchase Receipt"]["validate"].append("component_trade.receiving.validate_bound_receipt")
 doc_events["Purchase Invoice"]["validate"].append("component_trade.receiving.validate_invoice_receipts")
+for _dt in ("Purchase Invoice", "Sales Invoice"):
+	_previous = doc_events[_dt].get("before_validate", [])
+	doc_events[_dt]["before_validate"] = (
+		[_previous] if isinstance(_previous, str) else _previous
+	) + ["component_trade.purchase_advances.prepare_order_advances"]
+for _dt in ("Payment Entry", "Journal Entry", "Purchase Invoice", "Sales Invoice"):
+	for _event in ("on_submit", "on_cancel", "on_update_after_submit"):
+		_previous = doc_events[_dt].get(_event, [])
+		doc_events[_dt][_event] = (
+			[_previous] if isinstance(_previous, str) else _previous
+		) + ["component_trade.purchase_advances.sync_deferred_invoice_status"]
+for _event in ("on_submit", "on_cancel", "on_update_after_submit"):
+	_previous = doc_events["Payment Entry"].get(_event, [])
+	doc_events["Payment Entry"][_event] = ([_previous] if isinstance(_previous, str) else _previous) + [
+		"component_trade.payment_notice.sync_notice_projection_from_payment_entry"
+	]
 doc_events["Purchase Order"]["validate"].append("component_trade.receiving.apply_quotation")
+doc_events["Purchase Order"]["validate"].append("component_trade.receiving.set_pending_quantities")
+doc_events["Purchase Order"]["validate"].append("component_trade.purchase_order_state.on_po_validate")
+_po_submit_hooks = doc_events["Purchase Order"].get("on_submit", [])
+_po_submit_hooks = [_po_submit_hooks] if isinstance(_po_submit_hooks, str) else _po_submit_hooks
+doc_events["Purchase Order"]["on_submit"] = [
+	*_po_submit_hooks,
+	"component_trade.purchase_order_state.on_po_submit",
+]
+_po_cancel_hooks = doc_events["Purchase Order"].get("on_cancel", [])
+_po_cancel_hooks = [_po_cancel_hooks] if isinstance(_po_cancel_hooks, str) else _po_cancel_hooks
+doc_events["Purchase Order"]["on_cancel"] = [
+	*_po_cancel_hooks,
+	"component_trade.purchase_order_state.on_po_cancel",
+]
+for _event in ("on_submit", "on_cancel"):
+	_previous = doc_events["Purchase Receipt"].get(_event, [])
+	doc_events["Purchase Receipt"][_event] = ([_previous] if isinstance(_previous, str) else _previous) + [
+		"component_trade.receiving.sync_pending_quantities",
+		"component_trade.purchase_order_state.on_receipt_change",
+	]
 doc_events["Purchase Order"]["before_submit"] = [
 	"component_trade.approval.require_approval",
 	"component_trade.receiving.validate_order_review",
@@ -201,6 +245,16 @@ for _dt in ("Sales Order", "Quotation"):
 	]
 doc_events["Delivery Note"]["before_submit"].append("component_trade.sales.check_selected_batch")
 doc_events["Payment Entry"]["before_submit"].append("component_trade.settlement.check_allocations")
+doc_events["Payment Request"] = {
+	"before_validate": "component_trade.settlement.configure_payment_request_email",
+	"after_insert": "component_trade.draft_alerts.notify_payment_request",
+	"on_submit": "component_trade.payment_notice.sync_notice_projection_from_request",
+	"on_cancel": "component_trade.payment_notice.sync_notice_projection_from_request",
+}
+doctype_js["Sales Invoice"] = ["public/js/controlled_action.js", "public/js/payment_notice.js"]
+doctype_js["Payment Request"] = "public/js/payment_notice.js"
+doctype_js["Payment Entry"] = ["public/js/controlled_action.js", "public/js/payment_entry.js"]
+doctype_js["User"] = "public/js/user.js"
 doc_events["Component Expense Request"]["before_cancel"] = "component_trade.audit.require_cancel_reason"
 doc_events["Component Expense Request"]["on_submit"] = "component_trade.audit.observe"
 doc_events["China Tax Invoice Request"] = {"validate": "component_trade.tax.prepare_request"}

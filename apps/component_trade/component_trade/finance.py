@@ -39,7 +39,8 @@ def finance_fields():
 		),
 		field("review_time", "Datetime", "复核时间", "reviewed_by", read_only=1),
 		field("post_time", "Datetime", "正式过账时间", "posted_by", read_only=1),
-		field("context", "Code", "业务来源明细", "entries", options="JSON", read_only=1),
+		field("context", "Code", "业务来源明细", "entries", options="JSON", read_only=1, hidden=1),
+		field("integrity_panel", "HTML", "分录校验", "source_hash"),
 	]
 	return fields
 
@@ -213,6 +214,29 @@ def entry_totals(rows):
 
 
 class DeferredPosting:
+	def validate_allocated_amount_with_latest_data(self):
+		deferred_company = self.doctype == "Payment Entry" and frappe.get_cached_value(
+			"Company", self.company, "custom_component_defer_gl"
+		)
+		if deferred_company:
+			for row in self.get("references") or []:
+				if row.reference_doctype not in INVOICES or not row.reference_name:
+					continue
+				deferred = frappe.db.get_value(
+					row.reference_doctype, row.reference_name, "custom_component_defer_gl"
+				)
+				posted = frappe.db.exists(
+					"GL Entry",
+					{
+						"voucher_type": row.reference_doctype,
+						"voucher_no": row.reference_name,
+						"is_cancelled": 0,
+					},
+				)
+				if deferred and not posted:
+					frappe.throw(f"{row.reference_name} 的财务凭证尚待记账，请先完成发票记账。")
+		return super().validate_allocated_amount_with_latest_data()
+
 	def repost_future_sle_and_gle(self, *args, **kwargs):
 		from component_trade.customs import active, synchronous_revalue
 
@@ -277,6 +301,9 @@ class DeferredPosting:
 		v.custom_component_review_time = None
 		with posting.set(key):
 			v.save(ignore_permissions=True)
+		from component_trade.draft_alerts import notify_generated_draft
+
+		notify_generated_draft(v)
 
 
 def protect_draft(doc, method=None):
@@ -316,6 +343,26 @@ def financial_action(name, permitted):
 	if not doc.custom_component_review_state or doc.custom_component_review_state == "已作废":
 		frappe.throw("该凭证不在贸易复核流程中。")
 	return doc
+
+
+def assert_voucher_integrity(doc):
+	if not doc.source_hash or cn.calculate_entries_hash(doc.entries) != doc.source_hash:
+		frappe.throw("凭证分录完整性校验失败，禁止复核或过账。请联系财务管理员核查。")
+
+
+@frappe.whitelist()
+@frappe.read_only()
+def get_voucher_integrity(name):
+	doc = frappe.get_doc(VOUCHER, name)
+	doc.check_permission("read")
+	digest = doc.source_hash or ""
+	valid = bool(digest) and cn.calculate_entries_hash(doc.entries) == digest
+	return {
+		"valid": valid,
+		"fingerprint": f"{digest[:8]}...{digest[-8:]}" if len(digest) > 16 else digest,
+		"hash": digest,
+		"show_details": bool(set(frappe.get_roles()) & {"System Manager", "China Finance Manager"}),
+	}
 
 
 def assign_trade_number(doc):
@@ -360,6 +407,7 @@ def assign_trade_number(doc):
 @frappe.whitelist(methods=["POST"])
 def review(name, reason):
 	doc = financial_action(name, can_review_vouchers())
+	assert_voucher_integrity(doc)
 	if not (reason or "").strip():
 		frappe.throw("请填写复核意见。")
 	if doc.custom_component_review_state in ("已复核", "已过账"):
@@ -378,6 +426,7 @@ def review(name, reason):
 @frappe.whitelist(methods=["POST"])
 def post(name):
 	doc = financial_action(name, "China Finance Manager" in frappe.get_roles())
+	assert_voucher_integrity(doc)
 	if doc.docstatus == 1 and doc.custom_component_review_state == "已过账":
 		return doc.name
 	if doc.custom_component_review_state != "已复核" or frappe.session.user in (

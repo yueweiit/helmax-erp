@@ -31,6 +31,9 @@ def restore_migrated_brand():
 
 def apply_website_brand(context):
 	context["app_name"] = BRAND_NAME
+	response_context = frappe.local.response.get("context") or {}
+	if response_context.get("fullpage") and response_context.get("primary_action") and frappe.session.user != "Guest":
+		response_context.update(primary_action="/logout", primary_label="退出登录")
 	# Website pages apply response.context after all installed apps' context hooks.
 	# The older lab site runs the upstream brand hook after the trade app.
 	frappe.local.response.setdefault("context", {}).update(favicon=BRAND_MARK, splash_image=BRAND_WORDMARK)

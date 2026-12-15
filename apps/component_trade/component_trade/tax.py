@@ -176,6 +176,9 @@ def part_request(sales_invoice, ratio=100):
 			"items": lines,
 		}
 	).insert()
+	from component_trade.draft_alerts import notify_generated_draft
+
+	notify_generated_draft(doc)
 	return doc.name
 
 
