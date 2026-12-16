@@ -17,6 +17,8 @@ docker pull redis:7-alpine
 
 首次启动会根据[上游版本清单](dev/upstream.lock.json)准备七个固定提交，优先从传入 Bench 的 `apps/<应用名>` 读取 Git 对象，缺少时从公开的 [Pazuma/ajiERP](https://github.com/Pazuma/ajiERP) 下载。站点安装 ERPNext、中国财务、custom_filters、桌面品牌、草稿通知和本仓库的贸易应用。再次启动运行 `./dev/start.sh`。
 
+开发容器复用传入 Bench 的 `env/`，因此镜像必须包含该虚拟环境所指向的 Python 解释器路径。若 `frappe/bench:latest` 更新后出现解释器不存在的错误，不要修改共享虚拟环境；为兼容的本地镜像设置固定标签，并在 `dev/.env` 中添加 `COMPONENT_BENCH_IMAGE=你的镜像标签`。该镜像需要在本机可用，启动脚本不会自动拉取它。
+
 打开 [本机工作台](http://127.0.0.1:18116)，用 `Administrator` 登录。首次启动会分别生成管理员密码和数据库密码。可在自己的终端读取管理员密码。
 
 ```sh

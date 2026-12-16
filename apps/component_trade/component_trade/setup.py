@@ -187,6 +187,80 @@ def install_party_layout():
 			)
 
 
+def install_purchase_order_layout():
+	dt = "Purchase Order Item"
+	meta = frappe.get_meta(dt)
+	properties = (
+		("brand", "label", "品牌", "Data"),
+		("brand", "hidden", "0", "Check"),
+		("brand", "in_list_view", "1", "Check"),
+		("schedule_date", "label", "交货日期", "Data"),
+		("qty", "label", "数量", "Data"),
+		("uom", "label", "单位", "Data"),
+		("rate", "label", "单价", "Data"),
+		("amount", "label", "金额", "Data"),
+		("received_qty", "label", "已到货数量", "Data"),
+		("received_qty", "hidden", "0", "Check"),
+		("received_qty", "depends_on", "eval:1", "Code"),
+		("received_qty", "in_list_view", "1", "Check"),
+		("sales_order", "label", "关联销售订单", "Data"),
+		("sales_order", "hidden", "0", "Check"),
+		("item_tax_template", "label", "税率模板", "Data"),
+		("item_tax_template", "hidden", "0", "Check"),
+	)
+	for fieldname, prop, value, kind in properties:
+		field = meta.get_field(fieldname)
+		if not field or str(field.get(prop) or "0") == value:
+			continue
+		setter = make_property_setter(dt, fieldname, prop, value, kind)
+		setter.db_set("module", "Component Trade")
+
+	po_meta = frappe.get_meta("Purchase Order")
+	shipping_address = po_meta.get_field("shipping_address")
+	if shipping_address and shipping_address.label != "收货地址":
+		setter = make_property_setter("Purchase Order", "shipping_address", "label", "收货地址", "Data")
+		setter.db_set("module", "Component Trade")
+
+	# Move the existing links only; keep ERPNext's supplier/address handlers intact.
+	fields = [field.fieldname for field in po_meta.fields]
+	address_columns = (
+		("column_break_7", ("supplier_address", "dispatch_address", "billing_address")),
+		("column_break1", ("contact_person", "shipping_address")),
+	)
+	moved_fields = {name for _, names in address_columns for name in names}
+	order = [name for name in fields if name not in moved_fields]
+	for anchor, names in address_columns:
+		if anchor not in order:
+			continue
+		index = order.index(anchor)
+		order[index:index] = [name for name in names if name in fields]
+	if order != fields:
+		setter = make_property_setter(
+			"Purchase Order", None, "field_order", json.dumps(order), "Data", for_doctype=True
+		)
+		setter.db_set("module", "Component Trade")
+
+	for fieldname in (
+		"custom_component_change_reason",
+		"custom_component_breach",
+		"custom_component_liable_party",
+	):
+		if not po_meta.get_field(fieldname):
+			continue
+		if int(po_meta.get_field(fieldname).get("hidden") or 0):
+			continue
+		setter = make_property_setter("Purchase Order", fieldname, "hidden", "1", "Check")
+		setter.db_set("module", "Component Trade")
+
+
+def install_purchase_order_fields():
+	create_custom_fields(purchasing_fields())
+	install_purchase_order_layout()
+	from component_trade.purchase_order_state import backfill_po_business_states
+
+	backfill_po_business_states()
+
+
 def install_fields():
 	from component_trade.branding import install_site_brand
 	from component_trade.closing import closing_fields
@@ -236,7 +310,7 @@ def install_fields():
 	)
 	create_custom_fields(master_fields())
 	create_custom_fields(access_fields())
-	create_custom_fields(purchasing_fields())
+	install_purchase_order_fields()
 	finance = finance_fields()
 	# Upstream generates its mandatory hidden source_key in the voucher controller.
 	voucher_fields = finance.pop(VOUCHER)
@@ -254,6 +328,9 @@ def install_fields():
 	install_workflow_fields()
 	install_home_block()
 	install_site_brand()
+	from component_trade.draft_alerts import install_rules
+
+	install_rules()
 	install_item_layout()
 	install_party_layout()
 	install_master_lists()

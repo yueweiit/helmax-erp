@@ -1,3 +1,21 @@
+// Another open Desk tab can keep making requests after the session is logged out elsewhere.
+let redirectingExpiredSession = false;
+$(document).ajaxError((_event, xhr) => {
+	if (redirectingExpiredSession || xhr.status !== 403) return;
+	const response = xhr.responseText || "";
+	const sessionExpired = [
+		"Login to access",
+		"Log in to access",
+		"请登录后访问",
+		"not whitelisted",
+		"未添加 @frappe.whitelist",
+	].some(message => response.includes(message));
+	if (!sessionExpired) return;
+	redirectingExpiredSession = true;
+	const target = `${location.pathname}${location.search}${location.hash}`;
+	window.location.replace(`/login?redirect-to=${encodeURIComponent(target)}`);
+});
+
 // Normalize saved module links before the Desk router and the installed tab bar restore them.
 (() => {
 	const aliases = frappe.boot.trade_workspace_aliases;
@@ -198,12 +216,30 @@ frappe.ui.form.on("Material Request", {
 });
 
 const copiedSubcontractMessage = __("此副本保留了原单的委外属性。请从采购订单列表新建普通采购单。");
+function updatePurchasePendingQty(frm, row) {
+	row.custom_component_pending_qty = Math.max(0, flt(row.qty) - flt(row.received_qty));
+	frm.fields_dict.items?.grid.grid_rows_by_docname[row.name]?.refresh_field("custom_component_pending_qty");
+}
+
 frappe.ui.form.on("Purchase Order", {
 	refresh(frm) {
 		frm.toggle_display("is_subcontracted", !frm.is_new() && Boolean(frm.doc.is_subcontracted));
 		if (frm.is_new() && frm.doc.is_subcontracted) frm.set_intro(copiedSubcontractMessage, "orange");
+		(frm.doc.items || []).forEach(row => updatePurchasePendingQty(frm, row));
+	},
+	items_add(frm, cdt, cdn) {
+		updatePurchasePendingQty(frm, locals[cdt][cdn]);
 	},
 	validate(frm) {
 		if (frm.is_new() && frm.doc.is_subcontracted) frappe.throw(copiedSubcontractMessage);
+	},
+});
+
+frappe.ui.form.on("Purchase Order Item", {
+	qty(frm, cdt, cdn) {
+		updatePurchasePendingQty(frm, locals[cdt][cdn]);
+	},
+	received_qty(frm, cdt, cdn) {
+		updatePurchasePendingQty(frm, locals[cdt][cdn]);
 	},
 });

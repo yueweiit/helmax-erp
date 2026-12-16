@@ -210,6 +210,8 @@ class TestTradeAccess(IntegrationTestCase):
 
 		get_value = frappe.get_attr(frappe.override_whitelisted_method("frappe.client.get_value"))
 		get_single = frappe.get_attr(frappe.override_whitelisted_method("frappe.client.get_single_value"))
+		self.assertIn(get_value, frappe.whitelisted)
+		self.assertIn(get_single, frappe.whitelisted)
 		settings = "Stock Settings"
 		sample = "sample_retention_warehouse"
 		selector = "disable_serial_no_and_batch_selector"
@@ -349,5 +351,26 @@ class TestTradeAccess(IntegrationTestCase):
 		event = frappe.get_doc(
 			"Component Audit Event",
 			{"reference_type": "Stock Settings", "reason": settings.custom_component_change_reason},
+		)
+		self.assertIn("allow_negative_stock", event.changes)
+
+	def test_item_negative_stock_exception_requires_reason_and_is_audited(self):
+		item_name = frappe.db.get_value("Item", {"is_stock_item": 1}, "name")
+		item = frappe.get_doc("Item", item_name)
+		item.allow_negative_stock = 1
+		item.custom_component_change_reason = ""
+		with self.assertRaisesRegex(frappe.ValidationError, "启用负库存例外"):
+			item.save()
+		item = frappe.get_doc("Item", item_name)
+		item.allow_negative_stock = 1
+		item.custom_component_change_reason = "库存主管批准的临时例外"
+		item.save()
+		event = frappe.get_doc(
+			"Component Audit Event",
+			{
+				"reference_type": "Item",
+				"reference_name": item_name,
+				"reason": item.custom_component_change_reason,
+			},
 		)
 		self.assertIn("allow_negative_stock", event.changes)

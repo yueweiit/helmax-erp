@@ -68,6 +68,9 @@ class ComponentExpenseRequest(Document):
 		if not approval.matched_rule(doc, approval.department_for(doc)):
 			doc.flags.ignore_permissions = True
 			doc.submit()
+		from component_trade.draft_alerts import notify_generated_draft
+
+		notify_generated_draft(doc)
 		self.db_set("journal_entry", doc.name, update_modified=False)
 
 	def before_cancel(self):

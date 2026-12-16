@@ -269,6 +269,10 @@ def start(doctype, name):
 	set_stage(req, 1)
 	with processing.set((doctype, name)):
 		req.insert(ignore_permissions=True)
+		if doctype == "Purchase Order":
+			from component_trade.purchase_order_state import sync_po_business_state
+
+			sync_po_business_state(name, event="approval_start")
 		notify_stage(req)
 	return req.name
 
@@ -379,6 +383,10 @@ def decide(name, action, comment, step, principal=None):
 		else:
 			close_tasks(req, users={user, row.principal} - {p.principal for p in current if not p.decision})
 		req.save(ignore_permissions=True)
+		if source_type == "Purchase Order" and req.status == REJECTED:
+			from component_trade.purchase_order_state import sync_po_business_state
+
+			sync_po_business_state(source_name, event="approval_rejected", reason=row.comment)
 	return req.status
 
 

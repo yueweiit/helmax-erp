@@ -1,0 +1,40 @@
+{
+ "doctype": "DocType",
+ "name": "Component Payment Reversal Request",
+ "module": "Component Trade",
+ "autoname": "format:PRV-{YYYY}-{#####}",
+ "title_field": "payment_entry",
+ "search_fields": "payment_entry,party,initiator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "fields": [
+  {"fieldname":"payment_entry","label":"收款凭证","fieldtype":"Link","options":"Payment Entry","read_only":1,"in_list_view":1},
+  {"fieldname":"company","label":"公司","fieldtype":"Link","options":"Company","read_only":1,"in_list_view":1},
+  {"fieldname":"posting_date","label":"业务日期","fieldtype":"Date","read_only":1},
+  {"fieldname":"status","label":"状态","fieldtype":"Select","options":"待审批\n已批准\n已驳回\n已冲销","read_only":1,"in_list_view":1},
+  {"fieldname":"party_type","label":"往来类型","fieldtype":"Link","options":"DocType","read_only":1},
+  {"fieldname":"party","label":"往来单位","fieldtype":"Dynamic Link","options":"party_type","read_only":1},
+  {"fieldname":"amount","label":"影响金额","fieldtype":"Currency","options":"currency","read_only":1,"in_list_view":1},
+  {"fieldname":"currency","label":"币种","fieldtype":"Link","options":"Currency","read_only":1},
+  {"fieldname":"initiator","label":"发起人","fieldtype":"Link","options":"User","read_only":1},
+  {"fieldname":"reason","label":"冲销原因","fieldtype":"Small Text","read_only":1},
+  {"fieldname":"approval_section","label":"审批结果","fieldtype":"Section Break"},
+  {"fieldname":"approver","label":"审批人","fieldtype":"Link","options":"User","read_only":1},
+  {"fieldname":"approved_at","label":"审批时间","fieldtype":"Datetime","read_only":1},
+  {"fieldname":"approval_comment","label":"审批意见","fieldtype":"Small Text","read_only":1},
+  {"fieldname":"executed_by","label":"执行人","fieldtype":"Link","options":"User","read_only":1},
+  {"fieldname":"executed_at","label":"执行时间","fieldtype":"Datetime","read_only":1},
+  {"fieldname":"audit_section","label":"申请快照","fieldtype":"Section Break","collapsible":1},
+  {"fieldname":"source_modified","label":"来源版本时间","fieldtype":"Datetime","read_only":1,"hidden":1},
+  {"fieldname":"impact_snapshot","label":"影响范围","fieldtype":"Code","options":"JSON","read_only":1},
+  {"fieldname":"open_payment","label":"在途收款","fieldtype":"Data","unique":1,"hidden":1,"no_copy":1}
+ ],
+ "field_order": ["payment_entry","company","posting_date","status","party_type","party","amount","currency","initiator","reason","approval_section","approver","approved_at","approval_comment","executed_by","executed_at","audit_section","source_modified","impact_snapshot","open_payment"],
+ "permissions": [
+  {"role":"System Manager","read":1,"report":1,"print":1},
+  {"role":"元器件管理员","read":1,"report":1,"print":1},
+  {"role":"元器件财务","read":1,"report":1,"print":1},
+  {"role":"China Finance Auditor","read":1,"report":1,"print":1},
+  {"role":"China Finance Manager","read":1,"report":1,"print":1}
+ ]
+}

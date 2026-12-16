@@ -133,6 +133,43 @@ class TestTradeInventory(IntegrationTestCase):
 		inventory.notify_warnings()
 		self.assertEqual(frappe.db.count("Notification Log", criteria), 1)
 
+	def test_only_real_consumption_resets_idle_age(self):
+		for voucher_type, purpose, is_return, expected in (
+			("Delivery Note", None, 0, True),
+			("Sales Invoice", None, 0, True),
+			("Sales Invoice", None, 1, False),
+			("Stock Entry", "Material Issue", 0, True),
+			("Stock Entry", "Material Transfer", 0, False),
+			("Stock Entry", "Material Receipt", 0, False),
+		):
+			with self.subTest(voucher_type=voucher_type, purpose=purpose, is_return=is_return):
+				self.assertEqual(
+					bool(inventory.effective_issue_date(today(), voucher_type, purpose, is_return)), expected
+				)
+
+	def test_safety_stock_creates_only_uncovered_purchase_request(self):
+		item = self.item("STATE")
+		filters = frappe._dict(company="Component Trade Lab", item_code=item.name)
+		total_qty = sum(r.qty for r in inventory.batch_status(filters))
+		item.safety_stock = total_qty + 25
+		item.save()
+
+		created = inventory.create_safety_stock_requests()
+		requests = [frappe.get_doc("Material Request", name) for name in created]
+		request = next(doc for doc in requests if any(row.item_code == item.name for row in doc.items))
+		self.assertEqual((request.docstatus, request.material_request_type), (0, "Purchase"))
+		row = next(row for row in request.items if row.item_code == item.name)
+		self.assertEqual(row.stock_qty, 25)
+		second_run = inventory.create_safety_stock_requests()
+		self.assertFalse(
+			any(
+				frappe.db.exists(
+					"Material Request Item", {"parent": name, "item_code": item.name}
+				)
+				for name in second_run
+			)
+		)
+
 	def test_count_and_issue_hit_the_correct_ledger(self):
 		rows = valuation(self.filters("COUNT"))[1]
 		# Native batch reconciliation reverses the old bundle and books the

@@ -1,7 +1,7 @@
 name: helmax-trade-dev
 
 x-bench: &bench
-  image: frappe/bench:latest
+  image: ${COMPONENT_BENCH_IMAGE:-frappe/bench:latest}
   working_dir: /workspace/development/frappe-bench
   depends_on:
     db:
@@ -69,7 +69,7 @@ services:
     command: ["bench", "schedule"]
 
   mail:
-    image: frappe/bench:latest
+    image: ${COMPONENT_BENCH_IMAGE:-frappe/bench:latest}
     command: ["/usr/bin/python3", "-u", "-m", "smtpd", "-n", "-c", "DebuggingServer", "0.0.0.0:1025"]
 
 volumes:
